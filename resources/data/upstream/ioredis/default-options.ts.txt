@@ -1,0 +1,13 @@
+  // Others
+  enableOfflineQueue: true,
+  enableReadyCheck: true,
+  autoResubscribe: true,
+  autoResendUnfulfilledCommands: true,
+  lazyConnect: false,
+  keyPrefix: "",
+  reconnectOnError: null,
+  readOnly: false,
+  stringNumbers: false,
+  protocol: 3,
+  replyMapping: "legacy",
+  maxRetriesPerRequest: 20,

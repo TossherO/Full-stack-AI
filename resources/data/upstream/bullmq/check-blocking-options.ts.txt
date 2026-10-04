@@ -1,0 +1,13 @@
+  private checkBlockingOptions(
+    msg: string,
+    options?: RedisOptions,
+    throwError = false,
+  ) {
+    if (this.extraOptions.blocking && options && options.maxRetriesPerRequest) {
+      if (throwError) {
+        throw new Error(msg);
+      } else {
+        console.error(msg);
+      }
+    }
+  }

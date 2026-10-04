@@ -1,0 +1,3 @@
+export default function AiLearner() {
+  return <><header className="page-header"><p className="eyebrow">A1–A5 · 默认学员入口</p><h1>AI 应用工程练习</h1></header><main><section className="notice"><h2>核心 TODO 尚未完成</h2><p>初始禁用业务按钮，无隐式参考兜底或后台写入。先阅读本地 labs/ai 和 resources/ai，再实现 learner/exercises.ts；默认测试会真实失败。</p><p><a href="./ai-reference.html">显式参考页面</a> · <a href="./data.html">D 章节</a></p></section><section className="panel"><h2>实现顺序</h2><ol><li>A1 严格请求与模型结果</li><li>A2 code point 引用与权限</li><li>A3 revision 去重、订阅、取消确认</li><li>A4 固定票据、批准与拒绝</li><li>A5 评测与费用未知值</li></ol><button disabled>提交 AI 任务（待实现）</button><button disabled>取消任务（待实现）</button><button disabled>批准动作（待实现）</button></section></main></>;
+}

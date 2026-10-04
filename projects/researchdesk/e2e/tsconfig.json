@@ -1,0 +1,13 @@
+{
+  "compilerOptions": {
+    "target": "ES2023", "module": "NodeNext", "moduleResolution": "NodeNext",
+    "strict": true, "noEmit": true, "allowJs": true, "checkJs": false,
+    "types": ["node"], "lib": ["ES2023", "DOM"], "skipLibCheck": true
+  },
+  "files": [
+    "playwright.config.ts", "fixtures/browser.ts", "fixtures/global-setup.ts",
+    "fixtures/public-descriptor.mjs", "fixtures/sessions.ts", "fixtures/browser-binary.ts",
+    "reference/journeys.ts", "learner/journeys.ts",
+    "tests/journeys.spec.ts", "tests/negative.spec.ts"
+  ]
+}

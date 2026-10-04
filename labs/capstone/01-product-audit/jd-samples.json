@@ -1,0 +1,83 @@
+{
+  "schemaVersion": 1,
+  "checkedAt": "2026-10-04",
+  "provenance": "docs/06-capstone-and-career.md C1 checked snapshot; not a claim of an additional live fetch during documentation consolidation",
+  "targetCompleteSamples": 5,
+  "completeOfficialBodies": 2,
+  "officialIndexOnly": 1,
+  "unverifiedShell": 1,
+  "learnerSampling": "pending",
+  "samples": [
+    {
+      "id": "baidu-j99974",
+      "company": "百度",
+      "title": "2027 AIDU Agent应用全栈",
+      "jobId": "J99974",
+      "sourceUrl": "https://talent.baidu.com/jobs/detail/GRADUATE/6f9c3a86-6557-409d-8fa7-e6f4c68d6765",
+      "visibility": "official-body-readable",
+      "pageDate": "2026-07-21",
+      "employment": "campus",
+      "years": null,
+      "eligibility": "not-verified-for-learner",
+      "observedRequirements": [
+        "Agent/RAG",
+        "任务状态和工具",
+        "评测",
+        "成本/延迟"
+      ],
+      "use": "short paraphrase for learning gap; no verbatim full posting"
+    },
+    {
+      "id": "baidu-j100779",
+      "company": "百度",
+      "title": "Agent Harness",
+      "jobId": "J100779",
+      "sourceUrl": "https://talent.baidu.com/jobs/detail/GRADUATE/74d83772-1bd0-42b9-8cc5-69eb45696b62",
+      "visibility": "official-body-readable",
+      "pageDate": "2026-07-21",
+      "employment": "campus",
+      "years": null,
+      "eligibility": "not-verified-for-learner",
+      "observedRequirements": [
+        "可控和可验证运行",
+        "状态/反馈",
+        "长任务可靠性",
+        "框架边界"
+      ],
+      "use": "short paraphrase for learning gap; no verbatim full posting"
+    },
+    {
+      "id": "tencent-ai-collab",
+      "company": "腾讯",
+      "title": "AI协作工具全栈",
+      "jobId": "2074485451019956224",
+      "sourceUrl": "https://careers.tencent.com/jobdesc.html?postId=2074485451019956224",
+      "visibility": "official-search-index-only-detail-not-verified",
+      "pageDate": "2026-09-08",
+      "employment": "experienced",
+      "years": "2+",
+      "eligibility": "not-verified-for-learner",
+      "observedRequirements": [
+        "Go/Java",
+        "TypeScript/JavaScript",
+        "分布式/缓存/消息",
+        "工程质量和架构决策"
+      ],
+      "use": "index-level clue only; Node study does not satisfy Go/Java or employment years"
+    },
+    {
+      "id": "bytedance-dreamina",
+      "company": "字节跳动",
+      "title": "即梦全栈校招入口",
+      "jobId": "7491291059604850952",
+      "sourceUrl": "https://jobs.bytedance.com/campus/position/7491291059604850952/detail?sourceJobId=7471186276622158087",
+      "visibility": "official-page-shell-only",
+      "pageDate": null,
+      "employment": "campus-entry-only",
+      "years": null,
+      "eligibility": "not-verified-for-learner",
+      "observedRequirements": [],
+      "use": "not counted as complete JD; skills and availability unknown"
+    }
+  ]
+}

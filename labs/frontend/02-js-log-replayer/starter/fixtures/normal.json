@@ -1,0 +1,7 @@
+[
+  {"id":"log-001","timestamp":"2026-10-03T01:00:00Z","level":"info","message":"任务开始：读取公开示例资料。"},
+  {"id":"log-002","timestamp":"2026-10-03T01:00:01Z","level":"info","message":"已读取 3 篇资料，准备生成索引。"},
+  {"id":"log-003","timestamp":"2026-10-03T01:00:02Z","level":"warn","message":"一篇资料缺少标题，采用文件名作为占位。"},
+  {"id":"log-004","timestamp":"2026-10-03T01:00:03Z","level":"error","message":"纯文本安全检查：<img src=x onerror=alert('这不应执行')>"},
+  {"id":"log-005","timestamp":"2026-10-03T01:00:04Z","level":"info","message":"示例任务完成；全部日志为人工编造。"}
+]

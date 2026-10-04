@@ -1,0 +1,76 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>任务日志回放器｜静态参考实现</title>
+    <link rel="stylesheet" href="./styles.css">
+  </head>
+  <body>
+    <a class="skip-link" href="#main">跳到主要内容</a>
+    <header class="page-header">
+      <p class="eyebrow">W3–4 · HTML / CSS 静态参考</p>
+      <h1>任务日志回放器</h1>
+      <p>结构、布局和焦点参考；不是具有搜索或回放功能的成品。</p>
+    </header>
+    <main id="main" tabindex="-1">
+      <p class="notice" id="static-notice"><strong>静态示意：</strong>搜索只演示原生提交，不会筛选；等级选择不会更新列表；日志按钮尚未连接详情。没有任务正在运行。</p>
+      <section class="panel search-panel" aria-labelledby="search-heading">
+        <h2 id="search-heading">搜索与等级筛选示意</h2>
+        <form class="search-form" action="#main" method="get" aria-describedby="static-notice">
+          <div class="field">
+            <label for="keyword">日志关键词</label>
+            <input id="keyword" name="keyword" type="search" placeholder="例如：加载">
+          </div>
+          <div class="field">
+            <label for="level">日志等级</label>
+            <select id="level" name="level">
+              <option value="all">全部等级</option>
+              <option value="info">info · 信息</option>
+              <option value="warn">warn · 警告</option>
+              <option value="error">error · 错误</option>
+            </select>
+          </div>
+          <button type="submit">搜索（仅提交示意）</button>
+        </form>
+      </section>
+      <div class="workspace">
+        <section class="panel" aria-labelledby="logs-heading">
+          <h2 id="logs-heading">日志列表</h2>
+          <p class="muted">共 3 条人工编写的固定样例。</p>
+          <ol class="log-list">
+            <li class="log-item">
+              <p class="log-meta"><span class="badge badge-info">info · 信息</span> <time datetime="2026-10-03T09:00:00+08:00">09:00:00</time></p>
+              <h3>开始加载示例资料</h3>
+              <p class="muted"><code>log-001</code></p>
+              <button type="button" class="secondary" aria-describedby="static-notice">查看 log-001（静态示意）</button>
+            </li>
+            <li class="log-item">
+              <p class="log-meta"><span class="badge badge-warn">warn · 警告</span> <time datetime="2026-10-03T09:00:01+08:00">09:00:01</time></p>
+              <h3>两条资料缺少标签，等待人工补充</h3>
+              <p class="muted"><code>log-002</code></p>
+              <button type="button" class="secondary" aria-describedby="static-notice">查看 log-002（静态示意）</button>
+            </li>
+            <li class="log-item">
+              <p class="log-meta"><span class="badge badge-error">error · 错误</span> <time datetime="2026-10-03T09:00:02+08:00">09:00:02</time></p>
+              <h3>示例请求失败：这里只展示错误文本</h3>
+              <p class="muted"><code>log-003</code></p>
+              <button type="button" class="secondary" aria-describedby="static-notice">查看 log-003（静态示意）</button>
+            </li>
+          </ol>
+        </section>
+        <aside class="panel detail" aria-labelledby="detail-heading">
+          <h2 id="detail-heading">固定样例详情</h2>
+          <p class="muted">此处固定展示 log-002，不随列表按钮变化。</p>
+          <dl>
+            <dt>日志 ID</dt><dd><code>log-002</code></dd>
+            <dt>时间</dt><dd><time datetime="2026-10-03T09:00:01+08:00">2026-10-03 09:00:01 +08:00</time></dd>
+            <dt>等级</dt><dd>warn · 警告</dd>
+            <dt>消息</dt><dd>两条资料缺少标签，等待人工补充。</dd>
+          </dl>
+        </aside>
+      </div>
+    </main>
+    <footer><p>人工样例 · 无后端、无 JavaScript、无模型调用</p></footer>
+  </body>
+</html>

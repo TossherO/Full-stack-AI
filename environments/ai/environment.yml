@@ -1,0 +1,7 @@
+name: researchdesk-ai
+channels:
+  - conda-forge
+  - nodefaults
+dependencies:
+  - python=3.12.14
+  - pip

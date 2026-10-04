@@ -1,0 +1,10 @@
+/* W3–4 TODO：完成盒模型、表单、列表/详情双栏与窄屏布局。不要直接复制参考 CSS。 */
+:root { font-family: system-ui, sans-serif; line-height: 1.6; color: #172033; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 1120px; margin: auto; padding: 16px; }
+button, input, select { font: inherit; max-width: 100%; }
+:focus-visible { outline: 3px solid #155eef; outline-offset: 3px; }
+[hidden] { display: none !important; }
+.skip-link { display: inline-block; }
+/* TODO：处理长日志换行，360px/1280px 检查无横向溢出。 */

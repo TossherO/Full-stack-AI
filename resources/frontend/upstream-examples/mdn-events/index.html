@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>MDN事件小示例：中文导读</title>
+  <style>
+    body { max-width: 44rem; margin: 2rem auto; padding: 0 1rem; font: 1rem/1.7 system-ui, sans-serif; }
+    a { color: #1456a0; } :focus-visible { outline: 3px solid #1456a0; outline-offset: 3px; }
+    code { overflow-wrap: anywhere; }
+  </style>
+</head>
+<body>
+  <main>
+    <h1>MDN事件小示例</h1>
+    <p>以下两个英文例子为固定提交的上游原件，本页为本仓库新增的中文导航。没有外部依赖。</p>
+    <h2>1. 监听点击并改变颜色</h2>
+    <p><a href="./random-color-addeventlistener.html">打开原例子</a>。点击“Change color”，观察事件监听器和背景变化。它使用随机值，不作为确定性测试范例。随机颜色也不保证可读对比度。</p>
+    <h2>2. 阻止表单默认动作</h2>
+    <p><a href="./preventdefault-validation.html">打开原例子</a>。留空提交时显示提示；填入两项后提交，观察默认导航。这个例子没有业务服务，前端校验不能代替服务端验证。</p>
+    <h2>观察问题</h2>
+    <ol><li>监听器在页面哪个阶段注册？</li><li>点击和submit分别是什么事件？</li><li>preventDefault为何不等同stopPropagation？</li></ol>
+    <p>原件来源与完整版本信息见本地 <a href="./UPSTREAM.md">UPSTREAM.md</a>，许可见 <a href="./LICENSE">CC0原文</a>。</p>
+  </main>
+</body>
+</html>

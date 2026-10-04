@@ -1,0 +1,7 @@
+.integration-form { display: grid; gap: 0.75rem; }
+.integration-form label { margin-bottom: 0; }
+.integration-form input, .integration-form textarea { margin-top: 0.25rem; }
+.integration-notes { list-style: none; padding-left: 0; }
+.integration-notes li { padding-block: 0.75rem; border-bottom: 1px solid #c8d1df; }
+.integration-text { white-space: pre-wrap; overflow-wrap: anywhere; }
+.integration-status { margin-block: 1rem; }

@@ -1,0 +1,34 @@
+:root { color-scheme: light; font-family: system-ui, -apple-system, sans-serif; color: #172033; background: #f4f6fa; line-height: 1.6; }
+* { box-sizing: border-box; }
+body { margin: 0; }
+main { max-width: 1120px; padding: 24px; margin: auto; }
+h1, h2, p { margin-top: 0; }
+h1 { font-size: clamp(1.6rem, 5vw, 2.3rem); }
+h2 { font-size: 1.15rem; }
+header, section, footer { min-width: 0; }
+section { background: white; padding: 20px; border: 1px solid #cbd4e1; border-radius: 10px; margin-bottom: 20px; }
+.eyebrow, footer { color: #46546b; font-size: .9rem; }
+form, .playback { display: flex; flex-wrap: wrap; gap: 12px; align-items: end; }
+.playback { margin-top: 16px; }
+.field { display: grid; gap: 4px; min-width: 0; }
+label { font-weight: 600; }
+button, input, select { font: inherit; max-width: 100%; border: 1px solid #74849b; border-radius: 5px; padding: 8px 10px; background: white; color: inherit; }
+button { cursor: pointer; }
+button:hover:not(:disabled) { background: #ecf2ff; }
+button:disabled { cursor: not-allowed; color: #647186; background: #f0f2f5; }
+:focus-visible { outline: 3px solid #155eef; outline-offset: 3px; }
+.skip-link { position: absolute; left: 12px; top: -100px; padding: 8px; background: white; z-index: 1; }
+.skip-link:focus { top: 12px; }
+.workspace { display: grid; grid-template-columns: minmax(0, 1.2fr) minmax(0, 1fr); gap: 20px; }
+#log-list { list-style: none; padding: 0; margin: 0; }
+#log-list li + li { margin-top: 10px; }
+.log-button { display: grid; gap: 4px; width: 100%; text-align: left; overflow-wrap: anywhere; }
+.log-button[aria-pressed="true"] { border: 2px solid #155eef; background: #ecf2ff; }
+.log-meta { color: #46546b; font-size: .85rem; }
+.selection-mark { font-size: .8rem; font-weight: 600; }
+#status { margin: 16px 0 0; }
+#error { background: #fff0f0; border-left: 4px solid #a01425; color: #80101e; padding: 12px; overflow-wrap: anywhere; }
+dt { font-weight: 700; margin-top: 10px; }
+dd { margin: 0; overflow-wrap: anywhere; white-space: pre-wrap; }
+[hidden] { display: none !important; }
+@media (max-width: 700px) { main { padding: 14px; } section { padding: 14px; } .workspace { grid-template-columns: 1fr; gap: 0; } form .field { flex: 1 1 100%; } input, select { width: 100%; } }

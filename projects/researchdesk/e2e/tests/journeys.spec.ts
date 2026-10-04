@@ -1,0 +1,10 @@
+import { test } from '../fixtures/browser.js';
+import * as learner from '../learner/journeys.js';
+import * as reference from '../reference/journeys.js';
+const implementation = (process.env.OPS_E2E_MODE ?? 'learner') === 'reference' ? reference : learner;
+test('01 login, rotation, refresh and logout', async ({ page, context, fixture }) => implementation.session({ page, context, fixture }));
+test('02 documents, notes and version conflict', async ({ page, context, fixture }) => implementation.documentsAndNotes({ page, context, fixture }));
+test('03 two browser contexts enforce ownership', async ({ page, context, fixture }) => implementation.isolation({ page, context, fixture }));
+test('04 real data task, visible AI phases, citations and refresh', async ({ page, context, fixture }) => implementation.tasksAndCitations({ page, context, fixture }));
+test('05 unsubscribe, cancel acknowledgement and fenced result', async ({ page, context, fixture }) => implementation.cancellation({ page, context, fixture }));
+test('06 rejection, approval and repeated decision', async ({ page, context, fixture }) => implementation.approval({ page, context, fixture }));

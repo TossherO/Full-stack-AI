@@ -1,0 +1,3 @@
+export default function DataLearner() {
+  return <><header className="page-header"><p className="eyebrow">D1–D5 · 默认学员模式</p><h1>数据机制学习入口</h1><p>这是待实现的学员壳，不会自动调用参考后台或填入旧前端作业。</p></header><main><section className="notice"><h2>TODO 边界</h2><p>先完成 SQL、游标、版本 CAS、幂等任务，再实现身份代次与迟到响应处理。公共 HTTP/auth 适配器可复用；不导入 data/reference。</p><p>本页初始禁用业务按钮，不发送隐式业务请求；<code>test:data:learner</code> 的核心合同初始失败是预期现象。</p></section><section className="panel"><h2>待接线业务</h2><button disabled>读取本人游标资料（TODO）</button><button disabled>版本条件保存（TODO）</button><button disabled>导入并提交任务（TODO）</button><button disabled>查询持久任务（TODO）</button></section><p><a href="./data-reference.html">显式查看有限参考</a> · <a href="./integration.html">B 章节学员入口</a>。打开参考 HTML 不会自动切换 Vite 代理。</p></main></>;
+}

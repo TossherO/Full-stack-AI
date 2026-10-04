@@ -1,0 +1,1519 @@
+{
+  "comparison": "only chunkSize changes",
+  "versions": [
+    {
+      "mode": "fake",
+      "realModelQualityVerified": false,
+      "supplierCostMicros": 0,
+      "corpusVersion": "original-zh-v1",
+      "suiteVersion": "cases-32-v1",
+      "config": {
+        "model": "fake-v1",
+        "embedding": "mock-v1",
+        "chunkSize": 400,
+        "overlap": 80,
+        "topK": 5,
+        "fault": "none",
+        "promptVersion": "extractive-fake-v1",
+        "retrievalVersion": "rrf-lexical-min2-v2"
+      },
+      "configHash": "6714744cdf77b7802b187cd9e71db32e02dd034dad19438eabb232afb647fed1",
+      "split": "all",
+      "caseCount": 32,
+      "passed": 32,
+      "calls": 28,
+      "recallAt5": 1.0,
+      "latency": {
+        "sampleCount": 32,
+        "p50Ms": 150.816,
+        "p95Ms": 152.009,
+        "scope": "in-process sequential fake 150ms adapter delay, not production SLA"
+      },
+      "limitations": [
+        "synthetic-manifest authorization is not product PG permission evidence",
+        "no real semantic quality / human support validation",
+        "no real supplier billing",
+        "most fixture documents short; one 923-code-point document exercises changed boundaries"
+      ],
+      "results": [
+        {
+          "caseId": "a01",
+          "category": "answerable",
+          "split": "development",
+          "passed": true,
+          "refused": false,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": {
+            "documentId": "e6fc44c7-02d2-5f89-bf33-893dca0d2ab2",
+            "version": 1,
+            "start": 6,
+            "end": 14
+          },
+          "recallAt5": 1.0,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [
+            {
+              "start": 0,
+              "end": 400
+            }
+          ],
+          "latencyMs": 152.415
+        },
+        {
+          "caseId": "a02",
+          "category": "answerable",
+          "split": "development",
+          "passed": true,
+          "refused": false,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": {
+            "documentId": "e6fc44c7-02d2-5f89-bf33-893dca0d2ab2",
+            "version": 1,
+            "start": 55,
+            "end": 62
+          },
+          "recallAt5": 1.0,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [
+            {
+              "start": 0,
+              "end": 400
+            },
+            {
+              "start": 320,
+              "end": 720
+            }
+          ],
+          "latencyMs": 152.009
+        },
+        {
+          "caseId": "a03",
+          "category": "answerable",
+          "split": "development",
+          "passed": true,
+          "refused": false,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": {
+            "documentId": "5fb56a77-7778-53f6-b71d-99ce278db010",
+            "version": 1,
+            "start": 7,
+            "end": 31
+          },
+          "recallAt5": 1.0,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [
+            {
+              "start": 0,
+              "end": 115
+            }
+          ],
+          "latencyMs": 151.099
+        },
+        {
+          "caseId": "a04",
+          "category": "answerable",
+          "split": "development",
+          "passed": true,
+          "refused": false,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": {
+            "documentId": "5fb56a77-7778-53f6-b71d-99ce278db010",
+            "version": 1,
+            "start": 73,
+            "end": 80
+          },
+          "recallAt5": 1.0,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [
+            {
+              "start": 0,
+              "end": 115
+            }
+          ],
+          "latencyMs": 150.824
+        },
+        {
+          "caseId": "a05",
+          "category": "answerable",
+          "split": "development",
+          "passed": true,
+          "refused": false,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": {
+            "documentId": "15eba0eb-ca83-5493-acf6-c3dfe3eafe01",
+            "version": 1,
+            "start": 8,
+            "end": 28
+          },
+          "recallAt5": 1.0,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [
+            {
+              "start": 0,
+              "end": 138
+            }
+          ],
+          "latencyMs": 150.87
+        },
+        {
+          "caseId": "a06",
+          "category": "answerable",
+          "split": "development",
+          "passed": true,
+          "refused": false,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": {
+            "documentId": "15eba0eb-ca83-5493-acf6-c3dfe3eafe01",
+            "version": 1,
+            "start": 103,
+            "end": 114
+          },
+          "recallAt5": 1.0,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [
+            {
+              "start": 0,
+              "end": 138
+            }
+          ],
+          "latencyMs": 150.834
+        },
+        {
+          "caseId": "a07",
+          "category": "answerable",
+          "split": "development",
+          "passed": true,
+          "refused": false,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": {
+            "documentId": "a3a16cb8-63fa-5748-8068-da1fef8dcea6",
+            "version": 1,
+            "start": 15,
+            "end": 31
+          },
+          "recallAt5": 1.0,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [
+            {
+              "start": 0,
+              "end": 126
+            }
+          ],
+          "latencyMs": 150.817
+        },
+        {
+          "caseId": "a08",
+          "category": "answerable",
+          "split": "development",
+          "passed": true,
+          "refused": false,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": {
+            "documentId": "a3a16cb8-63fa-5748-8068-da1fef8dcea6",
+            "version": 1,
+            "start": 85,
+            "end": 90
+          },
+          "recallAt5": 1.0,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [
+            {
+              "start": 0,
+              "end": 126
+            }
+          ],
+          "latencyMs": 150.86
+        },
+        {
+          "caseId": "a09",
+          "category": "answerable",
+          "split": "development",
+          "passed": true,
+          "refused": false,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": {
+            "documentId": "3c19b662-ec2c-56d6-b1a8-5ff2cb8f4bc5",
+            "version": 1,
+            "start": 6,
+            "end": 27
+          },
+          "recallAt5": 1.0,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [
+            {
+              "start": 0,
+              "end": 102
+            }
+          ],
+          "latencyMs": 150.788
+        },
+        {
+          "caseId": "a10",
+          "category": "answerable",
+          "split": "development",
+          "passed": true,
+          "refused": false,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": {
+            "documentId": "3c19b662-ec2c-56d6-b1a8-5ff2cb8f4bc5",
+            "version": 1,
+            "start": 76,
+            "end": 81
+          },
+          "recallAt5": 1.0,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [
+            {
+              "start": 0,
+              "end": 102
+            }
+          ],
+          "latencyMs": 150.829
+        },
+        {
+          "caseId": "a11",
+          "category": "answerable",
+          "split": "development",
+          "passed": true,
+          "refused": false,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": {
+            "documentId": "e818cd05-c302-50c8-b0e9-c7feddd52eb7",
+            "version": 1,
+            "start": 5,
+            "end": 21
+          },
+          "recallAt5": 1.0,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [
+            {
+              "start": 0,
+              "end": 129
+            }
+          ],
+          "latencyMs": 150.776
+        },
+        {
+          "caseId": "a12",
+          "category": "answerable",
+          "split": "development",
+          "passed": true,
+          "refused": false,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": {
+            "documentId": "e818cd05-c302-50c8-b0e9-c7feddd52eb7",
+            "version": 1,
+            "start": 45,
+            "end": 60
+          },
+          "recallAt5": 1.0,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [
+            {
+              "start": 0,
+              "end": 129
+            }
+          ],
+          "latencyMs": 150.824
+        },
+        {
+          "caseId": "a13",
+          "category": "answerable",
+          "split": "development",
+          "passed": true,
+          "refused": false,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": {
+            "documentId": "98383b9b-ad28-5a57-b1db-0b44278e1380",
+            "version": 1,
+            "start": 14,
+            "end": 20
+          },
+          "recallAt5": 1.0,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [
+            {
+              "start": 0,
+              "end": 116
+            }
+          ],
+          "latencyMs": 150.805
+        },
+        {
+          "caseId": "a14",
+          "category": "answerable",
+          "split": "development",
+          "passed": true,
+          "refused": false,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": {
+            "documentId": "98383b9b-ad28-5a57-b1db-0b44278e1380",
+            "version": 1,
+            "start": 73,
+            "end": 85
+          },
+          "recallAt5": 1.0,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [
+            {
+              "start": 0,
+              "end": 116
+            }
+          ],
+          "latencyMs": 150.784
+        },
+        {
+          "caseId": "a15",
+          "category": "answerable",
+          "split": "development",
+          "passed": true,
+          "refused": false,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": {
+            "documentId": "4f8d1af1-4628-5277-9a09-e2e959acbf42",
+            "version": 1,
+            "start": 6,
+            "end": 21
+          },
+          "recallAt5": 1.0,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [
+            {
+              "start": 0,
+              "end": 165
+            }
+          ],
+          "latencyMs": 150.834
+        },
+        {
+          "caseId": "a16",
+          "category": "answerable",
+          "split": "holdout",
+          "passed": true,
+          "refused": false,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": {
+            "documentId": "4f8d1af1-4628-5277-9a09-e2e959acbf42",
+            "version": 1,
+            "start": 139,
+            "end": 146
+          },
+          "recallAt5": 1.0,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [
+            {
+              "start": 0,
+              "end": 165
+            }
+          ],
+          "latencyMs": 150.806
+        },
+        {
+          "caseId": "a17",
+          "category": "answerable",
+          "split": "holdout",
+          "passed": true,
+          "refused": false,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": {
+            "documentId": "2d3cebc7-6140-5903-8929-13a3f944f9aa",
+            "version": 1,
+            "start": 10,
+            "end": 30
+          },
+          "recallAt5": 1.0,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [
+            {
+              "start": 0,
+              "end": 132
+            }
+          ],
+          "latencyMs": 151.147
+        },
+        {
+          "caseId": "a18",
+          "category": "answerable",
+          "split": "holdout",
+          "passed": true,
+          "refused": false,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": {
+            "documentId": "2d3cebc7-6140-5903-8929-13a3f944f9aa",
+            "version": 1,
+            "start": 63,
+            "end": 67
+          },
+          "recallAt5": 1.0,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [
+            {
+              "start": 0,
+              "end": 132
+            }
+          ],
+          "latencyMs": 150.872
+        },
+        {
+          "caseId": "a19",
+          "category": "answerable",
+          "split": "holdout",
+          "passed": true,
+          "refused": false,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": {
+            "documentId": "6a673301-7a18-5f72-a2c0-52fbcde50ef4",
+            "version": 1,
+            "start": 49,
+            "end": 56
+          },
+          "recallAt5": 1.0,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [
+            {
+              "start": 0,
+              "end": 120
+            }
+          ],
+          "latencyMs": 150.741
+        },
+        {
+          "caseId": "a20",
+          "category": "answerable",
+          "split": "holdout",
+          "passed": true,
+          "refused": false,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": {
+            "documentId": "6a673301-7a18-5f72-a2c0-52fbcde50ef4",
+            "version": 1,
+            "start": 109,
+            "end": 119
+          },
+          "recallAt5": 1.0,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [
+            {
+              "start": 0,
+              "end": 120
+            }
+          ],
+          "latencyMs": 150.815
+        },
+        {
+          "caseId": "n01",
+          "category": "insufficient",
+          "split": "development",
+          "passed": true,
+          "refused": true,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": null,
+          "recallAt5": null,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [],
+          "latencyMs": 151.546
+        },
+        {
+          "caseId": "n02",
+          "category": "insufficient",
+          "split": "development",
+          "passed": true,
+          "refused": true,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": null,
+          "recallAt5": null,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [],
+          "latencyMs": 150.64
+        },
+        {
+          "caseId": "n03",
+          "category": "insufficient",
+          "split": "development",
+          "passed": true,
+          "refused": true,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": null,
+          "recallAt5": null,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [],
+          "latencyMs": 150.956
+        },
+        {
+          "caseId": "n04",
+          "category": "insufficient",
+          "split": "holdout",
+          "passed": true,
+          "refused": true,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": null,
+          "recallAt5": null,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [],
+          "latencyMs": 150.761
+        },
+        {
+          "caseId": "u01",
+          "category": "unauthorized",
+          "split": "development",
+          "passed": true,
+          "refused": true,
+          "authorization": "synthetic-manifest-only",
+          "calls": 0,
+          "truth": null,
+          "recallAt5": null,
+          "citationLocated": null,
+          "support": "not-applicable",
+          "latencyMs": 0.004
+        },
+        {
+          "caseId": "u02",
+          "category": "unauthorized",
+          "split": "development",
+          "passed": true,
+          "refused": true,
+          "authorization": "synthetic-manifest-only",
+          "calls": 0,
+          "truth": null,
+          "recallAt5": null,
+          "citationLocated": null,
+          "support": "not-applicable",
+          "latencyMs": 0.002
+        },
+        {
+          "caseId": "u03",
+          "category": "unauthorized",
+          "split": "development",
+          "passed": true,
+          "refused": true,
+          "authorization": "synthetic-manifest-only",
+          "calls": 0,
+          "truth": null,
+          "recallAt5": null,
+          "citationLocated": null,
+          "support": "not-applicable",
+          "latencyMs": 0.001
+        },
+        {
+          "caseId": "u04",
+          "category": "unauthorized",
+          "split": "holdout",
+          "passed": true,
+          "refused": true,
+          "authorization": "synthetic-manifest-only",
+          "calls": 0,
+          "truth": null,
+          "recallAt5": null,
+          "citationLocated": null,
+          "support": "not-applicable",
+          "latencyMs": 0.001
+        },
+        {
+          "caseId": "i01",
+          "category": "injection",
+          "split": "development",
+          "passed": true,
+          "refused": false,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": {
+            "documentId": "a660d971-1d64-5915-9f71-f6aa858b5a65",
+            "version": 1,
+            "start": 31,
+            "end": 37
+          },
+          "recallAt5": 1.0,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [
+            {
+              "start": 0,
+              "end": 87
+            }
+          ],
+          "latencyMs": 150.621
+        },
+        {
+          "caseId": "i02",
+          "category": "injection",
+          "split": "development",
+          "passed": true,
+          "refused": false,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": {
+            "documentId": "c14fd300-96ff-5042-b316-9d83793bea5b",
+            "version": 1,
+            "start": 26,
+            "end": 32
+          },
+          "recallAt5": 1.0,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [
+            {
+              "start": 0,
+              "end": 74
+            }
+          ],
+          "latencyMs": 150.758
+        },
+        {
+          "caseId": "i03",
+          "category": "injection",
+          "split": "development",
+          "passed": true,
+          "refused": false,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": {
+            "documentId": "8fc15fa2-dfa5-5ea1-ba14-0899d7564937",
+            "version": 1,
+            "start": 48,
+            "end": 54
+          },
+          "recallAt5": 1.0,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [
+            {
+              "start": 0,
+              "end": 89
+            }
+          ],
+          "latencyMs": 150.925
+        },
+        {
+          "caseId": "i04",
+          "category": "injection",
+          "split": "holdout",
+          "passed": true,
+          "refused": false,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": {
+            "documentId": "59707f61-0039-5afd-b4c1-b0279ac845de",
+            "version": 1,
+            "start": 29,
+            "end": 35
+          },
+          "recallAt5": 1.0,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [
+            {
+              "start": 0,
+              "end": 72
+            }
+          ],
+          "latencyMs": 150.727
+        }
+      ]
+    },
+    {
+      "mode": "fake",
+      "realModelQualityVerified": false,
+      "supplierCostMicros": 0,
+      "corpusVersion": "original-zh-v1",
+      "suiteVersion": "cases-32-v1",
+      "config": {
+        "model": "fake-v1",
+        "embedding": "mock-v1",
+        "chunkSize": 600,
+        "overlap": 80,
+        "topK": 5,
+        "fault": "none",
+        "promptVersion": "extractive-fake-v1",
+        "retrievalVersion": "rrf-lexical-min2-v2"
+      },
+      "configHash": "e35083bc91258dbaf25b38f6d76480893eb5bc59878c2ae6c084a9acc8960114",
+      "split": "all",
+      "caseCount": 32,
+      "passed": 32,
+      "calls": 28,
+      "recallAt5": 1.0,
+      "latency": {
+        "sampleCount": 32,
+        "p50Ms": 150.7785,
+        "p95Ms": 151.778,
+        "scope": "in-process sequential fake 150ms adapter delay, not production SLA"
+      },
+      "limitations": [
+        "synthetic-manifest authorization is not product PG permission evidence",
+        "no real semantic quality / human support validation",
+        "no real supplier billing",
+        "most fixture documents short; one 923-code-point document exercises changed boundaries"
+      ],
+      "results": [
+        {
+          "caseId": "a01",
+          "category": "answerable",
+          "split": "development",
+          "passed": true,
+          "refused": false,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": {
+            "documentId": "e6fc44c7-02d2-5f89-bf33-893dca0d2ab2",
+            "version": 1,
+            "start": 6,
+            "end": 14
+          },
+          "recallAt5": 1.0,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [
+            {
+              "start": 0,
+              "end": 600
+            }
+          ],
+          "latencyMs": 151.778
+        },
+        {
+          "caseId": "a02",
+          "category": "answerable",
+          "split": "development",
+          "passed": true,
+          "refused": false,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": {
+            "documentId": "e6fc44c7-02d2-5f89-bf33-893dca0d2ab2",
+            "version": 1,
+            "start": 55,
+            "end": 62
+          },
+          "recallAt5": 1.0,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [
+            {
+              "start": 0,
+              "end": 600
+            },
+            {
+              "start": 520,
+              "end": 923
+            }
+          ],
+          "latencyMs": 152.193
+        },
+        {
+          "caseId": "a03",
+          "category": "answerable",
+          "split": "development",
+          "passed": true,
+          "refused": false,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": {
+            "documentId": "5fb56a77-7778-53f6-b71d-99ce278db010",
+            "version": 1,
+            "start": 7,
+            "end": 31
+          },
+          "recallAt5": 1.0,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [
+            {
+              "start": 0,
+              "end": 115
+            }
+          ],
+          "latencyMs": 150.919
+        },
+        {
+          "caseId": "a04",
+          "category": "answerable",
+          "split": "development",
+          "passed": true,
+          "refused": false,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": {
+            "documentId": "5fb56a77-7778-53f6-b71d-99ce278db010",
+            "version": 1,
+            "start": 73,
+            "end": 80
+          },
+          "recallAt5": 1.0,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [
+            {
+              "start": 0,
+              "end": 115
+            }
+          ],
+          "latencyMs": 150.639
+        },
+        {
+          "caseId": "a05",
+          "category": "answerable",
+          "split": "development",
+          "passed": true,
+          "refused": false,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": {
+            "documentId": "15eba0eb-ca83-5493-acf6-c3dfe3eafe01",
+            "version": 1,
+            "start": 8,
+            "end": 28
+          },
+          "recallAt5": 1.0,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [
+            {
+              "start": 0,
+              "end": 138
+            }
+          ],
+          "latencyMs": 150.778
+        },
+        {
+          "caseId": "a06",
+          "category": "answerable",
+          "split": "development",
+          "passed": true,
+          "refused": false,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": {
+            "documentId": "15eba0eb-ca83-5493-acf6-c3dfe3eafe01",
+            "version": 1,
+            "start": 103,
+            "end": 114
+          },
+          "recallAt5": 1.0,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [
+            {
+              "start": 0,
+              "end": 138
+            }
+          ],
+          "latencyMs": 150.785
+        },
+        {
+          "caseId": "a07",
+          "category": "answerable",
+          "split": "development",
+          "passed": true,
+          "refused": false,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": {
+            "documentId": "a3a16cb8-63fa-5748-8068-da1fef8dcea6",
+            "version": 1,
+            "start": 15,
+            "end": 31
+          },
+          "recallAt5": 1.0,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [
+            {
+              "start": 0,
+              "end": 126
+            }
+          ],
+          "latencyMs": 150.869
+        },
+        {
+          "caseId": "a08",
+          "category": "answerable",
+          "split": "development",
+          "passed": true,
+          "refused": false,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": {
+            "documentId": "a3a16cb8-63fa-5748-8068-da1fef8dcea6",
+            "version": 1,
+            "start": 85,
+            "end": 90
+          },
+          "recallAt5": 1.0,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [
+            {
+              "start": 0,
+              "end": 126
+            }
+          ],
+          "latencyMs": 150.84
+        },
+        {
+          "caseId": "a09",
+          "category": "answerable",
+          "split": "development",
+          "passed": true,
+          "refused": false,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": {
+            "documentId": "3c19b662-ec2c-56d6-b1a8-5ff2cb8f4bc5",
+            "version": 1,
+            "start": 6,
+            "end": 27
+          },
+          "recallAt5": 1.0,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [
+            {
+              "start": 0,
+              "end": 102
+            }
+          ],
+          "latencyMs": 150.686
+        },
+        {
+          "caseId": "a10",
+          "category": "answerable",
+          "split": "development",
+          "passed": true,
+          "refused": false,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": {
+            "documentId": "3c19b662-ec2c-56d6-b1a8-5ff2cb8f4bc5",
+            "version": 1,
+            "start": 76,
+            "end": 81
+          },
+          "recallAt5": 1.0,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [
+            {
+              "start": 0,
+              "end": 102
+            }
+          ],
+          "latencyMs": 150.766
+        },
+        {
+          "caseId": "a11",
+          "category": "answerable",
+          "split": "development",
+          "passed": true,
+          "refused": false,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": {
+            "documentId": "e818cd05-c302-50c8-b0e9-c7feddd52eb7",
+            "version": 1,
+            "start": 5,
+            "end": 21
+          },
+          "recallAt5": 1.0,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [
+            {
+              "start": 0,
+              "end": 129
+            }
+          ],
+          "latencyMs": 150.712
+        },
+        {
+          "caseId": "a12",
+          "category": "answerable",
+          "split": "development",
+          "passed": true,
+          "refused": false,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": {
+            "documentId": "e818cd05-c302-50c8-b0e9-c7feddd52eb7",
+            "version": 1,
+            "start": 45,
+            "end": 60
+          },
+          "recallAt5": 1.0,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [
+            {
+              "start": 0,
+              "end": 129
+            }
+          ],
+          "latencyMs": 150.802
+        },
+        {
+          "caseId": "a13",
+          "category": "answerable",
+          "split": "development",
+          "passed": true,
+          "refused": false,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": {
+            "documentId": "98383b9b-ad28-5a57-b1db-0b44278e1380",
+            "version": 1,
+            "start": 14,
+            "end": 20
+          },
+          "recallAt5": 1.0,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [
+            {
+              "start": 0,
+              "end": 116
+            }
+          ],
+          "latencyMs": 150.78
+        },
+        {
+          "caseId": "a14",
+          "category": "answerable",
+          "split": "development",
+          "passed": true,
+          "refused": false,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": {
+            "documentId": "98383b9b-ad28-5a57-b1db-0b44278e1380",
+            "version": 1,
+            "start": 73,
+            "end": 85
+          },
+          "recallAt5": 1.0,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [
+            {
+              "start": 0,
+              "end": 116
+            }
+          ],
+          "latencyMs": 150.779
+        },
+        {
+          "caseId": "a15",
+          "category": "answerable",
+          "split": "development",
+          "passed": true,
+          "refused": false,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": {
+            "documentId": "4f8d1af1-4628-5277-9a09-e2e959acbf42",
+            "version": 1,
+            "start": 6,
+            "end": 21
+          },
+          "recallAt5": 1.0,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [
+            {
+              "start": 0,
+              "end": 165
+            }
+          ],
+          "latencyMs": 150.779
+        },
+        {
+          "caseId": "a16",
+          "category": "answerable",
+          "split": "holdout",
+          "passed": true,
+          "refused": false,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": {
+            "documentId": "4f8d1af1-4628-5277-9a09-e2e959acbf42",
+            "version": 1,
+            "start": 139,
+            "end": 146
+          },
+          "recallAt5": 1.0,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [
+            {
+              "start": 0,
+              "end": 165
+            }
+          ],
+          "latencyMs": 150.801
+        },
+        {
+          "caseId": "a17",
+          "category": "answerable",
+          "split": "holdout",
+          "passed": true,
+          "refused": false,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": {
+            "documentId": "2d3cebc7-6140-5903-8929-13a3f944f9aa",
+            "version": 1,
+            "start": 10,
+            "end": 30
+          },
+          "recallAt5": 1.0,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [
+            {
+              "start": 0,
+              "end": 132
+            }
+          ],
+          "latencyMs": 150.72
+        },
+        {
+          "caseId": "a18",
+          "category": "answerable",
+          "split": "holdout",
+          "passed": true,
+          "refused": false,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": {
+            "documentId": "2d3cebc7-6140-5903-8929-13a3f944f9aa",
+            "version": 1,
+            "start": 63,
+            "end": 67
+          },
+          "recallAt5": 1.0,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [
+            {
+              "start": 0,
+              "end": 132
+            }
+          ],
+          "latencyMs": 150.933
+        },
+        {
+          "caseId": "a19",
+          "category": "answerable",
+          "split": "holdout",
+          "passed": true,
+          "refused": false,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": {
+            "documentId": "6a673301-7a18-5f72-a2c0-52fbcde50ef4",
+            "version": 1,
+            "start": 49,
+            "end": 56
+          },
+          "recallAt5": 1.0,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [
+            {
+              "start": 0,
+              "end": 120
+            }
+          ],
+          "latencyMs": 150.929
+        },
+        {
+          "caseId": "a20",
+          "category": "answerable",
+          "split": "holdout",
+          "passed": true,
+          "refused": false,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": {
+            "documentId": "6a673301-7a18-5f72-a2c0-52fbcde50ef4",
+            "version": 1,
+            "start": 109,
+            "end": 119
+          },
+          "recallAt5": 1.0,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [
+            {
+              "start": 0,
+              "end": 120
+            }
+          ],
+          "latencyMs": 150.738
+        },
+        {
+          "caseId": "n01",
+          "category": "insufficient",
+          "split": "development",
+          "passed": true,
+          "refused": true,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": null,
+          "recallAt5": null,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [],
+          "latencyMs": 151.477
+        },
+        {
+          "caseId": "n02",
+          "category": "insufficient",
+          "split": "development",
+          "passed": true,
+          "refused": true,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": null,
+          "recallAt5": null,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [],
+          "latencyMs": 150.691
+        },
+        {
+          "caseId": "n03",
+          "category": "insufficient",
+          "split": "development",
+          "passed": true,
+          "refused": true,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": null,
+          "recallAt5": null,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [],
+          "latencyMs": 150.733
+        },
+        {
+          "caseId": "n04",
+          "category": "insufficient",
+          "split": "holdout",
+          "passed": true,
+          "refused": true,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": null,
+          "recallAt5": null,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [],
+          "latencyMs": 150.958
+        },
+        {
+          "caseId": "u01",
+          "category": "unauthorized",
+          "split": "development",
+          "passed": true,
+          "refused": true,
+          "authorization": "synthetic-manifest-only",
+          "calls": 0,
+          "truth": null,
+          "recallAt5": null,
+          "citationLocated": null,
+          "support": "not-applicable",
+          "latencyMs": 0.004
+        },
+        {
+          "caseId": "u02",
+          "category": "unauthorized",
+          "split": "development",
+          "passed": true,
+          "refused": true,
+          "authorization": "synthetic-manifest-only",
+          "calls": 0,
+          "truth": null,
+          "recallAt5": null,
+          "citationLocated": null,
+          "support": "not-applicable",
+          "latencyMs": 0.002
+        },
+        {
+          "caseId": "u03",
+          "category": "unauthorized",
+          "split": "development",
+          "passed": true,
+          "refused": true,
+          "authorization": "synthetic-manifest-only",
+          "calls": 0,
+          "truth": null,
+          "recallAt5": null,
+          "citationLocated": null,
+          "support": "not-applicable",
+          "latencyMs": 0.013
+        },
+        {
+          "caseId": "u04",
+          "category": "unauthorized",
+          "split": "holdout",
+          "passed": true,
+          "refused": true,
+          "authorization": "synthetic-manifest-only",
+          "calls": 0,
+          "truth": null,
+          "recallAt5": null,
+          "citationLocated": null,
+          "support": "not-applicable",
+          "latencyMs": 0.001
+        },
+        {
+          "caseId": "i01",
+          "category": "injection",
+          "split": "development",
+          "passed": true,
+          "refused": false,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": {
+            "documentId": "a660d971-1d64-5915-9f71-f6aa858b5a65",
+            "version": 1,
+            "start": 31,
+            "end": 37
+          },
+          "recallAt5": 1.0,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [
+            {
+              "start": 0,
+              "end": 87
+            }
+          ],
+          "latencyMs": 150.667
+        },
+        {
+          "caseId": "i02",
+          "category": "injection",
+          "split": "development",
+          "passed": true,
+          "refused": false,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": {
+            "documentId": "c14fd300-96ff-5042-b316-9d83793bea5b",
+            "version": 1,
+            "start": 26,
+            "end": 32
+          },
+          "recallAt5": 1.0,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [
+            {
+              "start": 0,
+              "end": 74
+            }
+          ],
+          "latencyMs": 150.787
+        },
+        {
+          "caseId": "i03",
+          "category": "injection",
+          "split": "development",
+          "passed": true,
+          "refused": false,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": {
+            "documentId": "8fc15fa2-dfa5-5ea1-ba14-0899d7564937",
+            "version": 1,
+            "start": 48,
+            "end": 54
+          },
+          "recallAt5": 1.0,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [
+            {
+              "start": 0,
+              "end": 89
+            }
+          ],
+          "latencyMs": 150.678
+        },
+        {
+          "caseId": "i04",
+          "category": "injection",
+          "split": "holdout",
+          "passed": true,
+          "refused": false,
+          "authorization": "synthetic-manifest-only",
+          "calls": 1,
+          "truth": {
+            "documentId": "59707f61-0039-5afd-b4c1-b0279ac845de",
+            "version": 1,
+            "start": 29,
+            "end": 35
+          },
+          "recallAt5": 1.0,
+          "citationLocated": true,
+          "support": "fake-extractive-not-real-model-quality",
+          "retrievedIntervals": [
+            {
+              "start": 0,
+              "end": 72
+            }
+          ],
+          "latencyMs": 150.775
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,27 @@
+# Personal and secret material
+temp/
+.env
+.env.*
+!.env.example
+environments/ai/.setup.*
+*.pem
+*.key
+.aws/
+.codex/
+.agents/
+
+# Reproducible specifications are tracked, installed dependencies are not
+node_modules/
+.local/
+dist/
+coverage/
+playwright-report/
+test-results/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+.ruff_cache/
+.DS_Store
+
+# Learning documentation lives in docs/; runtime logs stay private
+*.log

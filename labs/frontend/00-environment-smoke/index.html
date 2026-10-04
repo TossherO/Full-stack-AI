@@ -1,0 +1,24 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>前端环境烟测</title>
+    <style>
+      body { margin: 2rem auto; padding: 0 1rem; max-width: 42rem; font: 1rem/1.7 system-ui, sans-serif; }
+      button { padding: .6rem 1rem; font: inherit; }
+      :focus-visible { outline: 3px solid #125bb1; outline-offset: 3px; }
+      pre { white-space: pre-wrap; overflow-wrap: anywhere; padding: 1rem; background: #f1f5f9; }
+    </style>
+  </head>
+  <body>
+    <main>
+      <h1>前端环境烟测</h1>
+      <p>这不是课程成品。它只验证页面、ES模块与同源JSON能否通过HTTP访问。</p>
+      <button type="button" id="check">检查同源数据</button>
+      <pre id="result" role="status" aria-live="polite">等待检查。</pre>
+      <p>接下来在浏览器开发工具中确认：没有Console错误，health.json返回200。</p>
+    </main>
+    <script type="module" src="./smoke.mjs"></script>
+  </body>
+</html>

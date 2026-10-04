@@ -1,0 +1,86 @@
+{
+  "schemaVersion": 1,
+  "repository": "https://github.com/infiniflow/ragflow",
+  "version": "v0.27.2",
+  "commit": "a024bea0cd93f39e6652a42bf84dd20c55bc560b",
+  "retrievedAt": "2026-10-04",
+  "license": "Apache-2.0 (selected repository text/source only; see original LICENSE)",
+  "status": "downloaded-and-hash-verified",
+  "upstreamTests": "not-run",
+  "totalBytes": 233855,
+  "maxBytes": 1048576,
+  "files": [
+    {
+      "path": "LICENSE",
+      "localPath": "resources/capstone/upstream/ragflow-v0.27.2/LICENSE",
+      "sourceUrl": "https://raw.githubusercontent.com/infiniflow/ragflow/a024bea0cd93f39e6652a42bf84dd20c55bc560b/LICENSE",
+      "bytes": 11357,
+      "sha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4",
+      "officialSha256": "c71d239df91726fc519c6eb72d318ec65820627232b2f796219e87dcf35d0ab4"
+    },
+    {
+      "path": "README_zh.md",
+      "localPath": "resources/capstone/upstream/ragflow-v0.27.2/README_zh.md",
+      "sourceUrl": "https://raw.githubusercontent.com/infiniflow/ragflow/a024bea0cd93f39e6652a42bf84dd20c55bc560b/README_zh.md",
+      "bytes": 17933,
+      "sha256": "3004b92dbd9a1ed953215a94ab3a85c0c2fe450a970d675dc4ff3fe70307e29c",
+      "officialSha256": "3004b92dbd9a1ed953215a94ab3a85c0c2fe450a970d675dc4ff3fe70307e29c"
+    },
+    {
+      "path": "web/src/services/knowledge-service.ts",
+      "localPath": "resources/capstone/upstream/ragflow-v0.27.2/web/src/services/knowledge-service.ts",
+      "sourceUrl": "https://raw.githubusercontent.com/infiniflow/ragflow/a024bea0cd93f39e6652a42bf84dd20c55bc560b/web/src/services/knowledge-service.ts",
+      "bytes": 18196,
+      "sha256": "7638cdc1ddfaae28f16206edcd63e1782e1ec8f11afb8a465c9fc5f1c6171dda",
+      "officialSha256": "7638cdc1ddfaae28f16206edcd63e1782e1ec8f11afb8a465c9fc5f1c6171dda"
+    },
+    {
+      "path": "web/src/utils/api.ts",
+      "localPath": "resources/capstone/upstream/ragflow-v0.27.2/web/src/utils/api.ts",
+      "sourceUrl": "https://raw.githubusercontent.com/infiniflow/ragflow/a024bea0cd93f39e6652a42bf84dd20c55bc560b/web/src/utils/api.ts",
+      "bytes": 23584,
+      "sha256": "6212c25ccafbb99fd61de340461cf0291fec758850cac81f0b4d0bbe67730edb",
+      "officialSha256": "6212c25ccafbb99fd61de340461cf0291fec758850cac81f0b4d0bbe67730edb"
+    },
+    {
+      "path": "api/apps/__init__.py",
+      "localPath": "resources/capstone/upstream/ragflow-v0.27.2/api/apps/__init__.py",
+      "sourceUrl": "https://raw.githubusercontent.com/infiniflow/ragflow/a024bea0cd93f39e6652a42bf84dd20c55bc560b/api/apps/__init__.py",
+      "bytes": 15566,
+      "sha256": "a69fbdf8fd18cedde60fcd0245e558ebef8198039aad532576d28a7f7726ba27",
+      "officialSha256": "a69fbdf8fd18cedde60fcd0245e558ebef8198039aad532576d28a7f7726ba27"
+    },
+    {
+      "path": "api/apps/restful_apis/chunk_api.py",
+      "localPath": "resources/capstone/upstream/ragflow-v0.27.2/api/apps/restful_apis/chunk_api.py",
+      "sourceUrl": "https://raw.githubusercontent.com/infiniflow/ragflow/a024bea0cd93f39e6652a42bf84dd20c55bc560b/api/apps/restful_apis/chunk_api.py",
+      "bytes": 62002,
+      "sha256": "baae73486b9b807984554a162961ab8e344a6efcde3da42017596fd3a7057e26",
+      "officialSha256": "baae73486b9b807984554a162961ab8e344a6efcde3da42017596fd3a7057e26"
+    },
+    {
+      "path": "common/settings.py",
+      "localPath": "resources/capstone/upstream/ragflow-v0.27.2/common/settings.py",
+      "sourceUrl": "https://raw.githubusercontent.com/infiniflow/ragflow/a024bea0cd93f39e6652a42bf84dd20c55bc560b/common/settings.py",
+      "bytes": 21053,
+      "sha256": "44bf33d77c72fe359a854a09193bb549e6c19b9f621272a4976c9fd461aa12d6",
+      "officialSha256": "44bf33d77c72fe359a854a09193bb549e6c19b9f621272a4976c9fd461aa12d6"
+    },
+    {
+      "path": "rag/nlp/search.py",
+      "localPath": "resources/capstone/upstream/ragflow-v0.27.2/rag/nlp/search.py",
+      "sourceUrl": "https://raw.githubusercontent.com/infiniflow/ragflow/a024bea0cd93f39e6652a42bf84dd20c55bc560b/rag/nlp/search.py",
+      "bytes": 45685,
+      "sha256": "e11c2aa749db1a44d0698f3cdda9b85c0519a5919e05d173fec793dfca3b9387",
+      "officialSha256": "e11c2aa749db1a44d0698f3cdda9b85c0519a5919e05d173fec793dfca3b9387"
+    },
+    {
+      "path": "test/testcases/restful_api/test_retrieval.py",
+      "localPath": "resources/capstone/upstream/ragflow-v0.27.2/test/testcases/restful_api/test_retrieval.py",
+      "sourceUrl": "https://raw.githubusercontent.com/infiniflow/ragflow/a024bea0cd93f39e6652a42bf84dd20c55bc560b/test/testcases/restful_api/test_retrieval.py",
+      "bytes": 18479,
+      "sha256": "f94852b3c729c50013282993bd2bbc83fc39b6d9e090f46515c9725b42f7843d",
+      "officialSha256": "f94852b3c729c50013282993bd2bbc83fc39b6d9e090f46515c9725b42f7843d"
+    }
+  ]
+}
