@@ -267,7 +267,7 @@ All-in-RAG 标注 CC BY-NC-SA 4.0。学习引用须保留来源；ResearchDesk �
 从仓库根目录运行；每个 Node终端先加载固定版本。本次制作已完成这些步骤。不要为了开始学习重置数据库。
 
 ```bash
-source /home/hello/.nvm/nvm.sh
+source "${NVM_DIR:-$HOME/.nvm}/nvm.sh"
 nvm use
 bash scripts/install-ai-env.sh
 bash scripts/check-ai-env.sh
@@ -981,8 +981,8 @@ W43–W44，12–16小时。[第五讲](04-ai-engineering.md#resources-ai-readin
 纯指标练习使用已安装AI Conda解释器，从仓库根执行，不启动服务：
 
 ```bash
-.local/ai/conda/bin/python labs/ai/05-evaluation-and-budget/metrics_test.py
-.local/ai/conda/bin/python labs/ai/05-evaluation-and-budget/metrics_test.py --implementation reference
+".local/ai/conda/bin/python" labs/ai/05-evaluation-and-budget/metrics_test.py
+".local/ai/conda/bin/python" labs/ai/05-evaluation-and-budget/metrics_test.py --implementation reference
 ```
 
 默认学员5条初始TODO错误；显式reference应5条通过。不要用系统Python测试结果替代Conda服务环境检查。
@@ -1057,15 +1057,17 @@ W35–W44，60–80小时。A0设施由制作方准备；A1–A5各12–16小时
 
 本次before中位6.769886ms、p95 7.308703ms；after中位6.696929ms、p95 7.588431ms。中位低约1.08%，p95反而升高，**没有稳定性能收益证据**，可能在本机噪声范围。保留实测而不是挑选最好的一轮，不能推导真实推理速度、吞吐或生产SLA。未来可据trace确认分词是否更值得优化。
 
+本节命令在 `projects/researchdesk/ai-service` 目录运行；若当前位于仓库根目录，先执行 `cd projects/researchdesk/ai-service`。解释器使用相对于该目录的仓库内路径，与克隆位置和仓库目录名称无关。
+
 ```bash
-PYTHONPATH=src /home/hello/code/Full-stack-AI/.local/ai/conda/bin/python -m researchdesk_ai.benchmark_retrieval --output 新报告名.json --iterations 150
+PYTHONPATH=src "../../../.local/ai/conda/bin/python" -m researchdesk_ai.benchmark_retrieval --output 新报告名.json --iterations 150
 ```
 
 运行入口默认输出JSON；`--output <新的.json文件名>` 只允许在本目录新建报告，不覆盖已有文件：
 
 ```bash
-PYTHONPATH=src /home/hello/code/Full-stack-AI/.local/ai/conda/bin/python -m researchdesk_ai.evaluate --mode fake --split development
-PYTHONPATH=src /home/hello/code/Full-stack-AI/.local/ai/conda/bin/python -m researchdesk_ai.evaluate --mode fake --split holdout
+PYTHONPATH=src "../../../.local/ai/conda/bin/python" -m researchdesk_ai.evaluate --mode fake --split development
+PYTHONPATH=src "../../../.local/ai/conda/bin/python" -m researchdesk_ai.evaluate --mode fake --split holdout
 ```
 
 在 ai-service 根目录执行。`--mode real` 明确失败，不加载SDK/密钥/权重，不产生费用。
@@ -1085,12 +1087,12 @@ Python 由仓库 [AI 环境](04-ai-engineering.md#environments-ai-readme) 的独
 
 #### 模式和测试
 
-在本目录运行，明确使用仓库 `.local/ai/conda/bin/python`，源码通过 `PYTHONPATH=src`（pytest 已配置 pythonpath）加载。
+以下命令在 `projects/researchdesk/ai-service` 目录运行；若当前位于仓库根目录，先执行 `cd projects/researchdesk/ai-service`。明确使用仓库 `.local/ai/conda/bin/python`，源码通过 `PYTHONPATH=src`（pytest 已配置 pythonpath）加载。
 
 ```bash
-/home/hello/code/Full-stack-AI/.local/ai/conda/bin/python -m pytest
-/home/hello/code/Full-stack-AI/.local/ai/conda/bin/python -m pytest --implementation reference
-PYTHONPATH=src /home/hello/code/Full-stack-AI/.local/ai/conda/bin/python -m researchdesk_ai.evaluate --mode fake
+"../../../.local/ai/conda/bin/python" -m pytest
+"../../../.local/ai/conda/bin/python" -m pytest --implementation reference
+PYTHONPATH=src "../../../.local/ai/conda/bin/python" -m researchdesk_ai.evaluate --mode fake
 ```
 
 第一条默认学员模式：A1/A2 核心练习应真正失败，不能用 reference 兜底。第三条明确使用参考评测实现。真实 PG 专项必须显式设置 `AI_TEST_INTEGRATION=1` 并加载受保护的 test/reference 运行配置；不从默认环境猜 dev 数据库，不清整库/schema，测试只使用自己新建的 thread/call UUID。测试跳过不算通过。
@@ -1130,7 +1132,7 @@ eval 每版固定 config hash，仅 chunkSize 400→600。报告逐例原文真�
 原始红报告、开发集优化和回归说明见 [evals README](04-ai-engineering.md#projects-researchdesk-ai-service-evals-readme)。另外提供 [CPU benchmark入口](../projects/researchdesk/ai-service/src/researchdesk_ai/benchmark_retrieval.py)：仅比较一次retrieve内命中source dump复用，不缓存跨请求私有正文，不改变排序/分块/模型。150对本机测量中位低约1.08%但p95反升，未观察到稳定收益，不据此作生产性能承诺。
 
 ```bash
-PYTHONPATH=src /home/hello/code/Full-stack-AI/.local/ai/conda/bin/python -m researchdesk_ai.benchmark_retrieval --output 新的CPU报告.json --iterations 150
+PYTHONPATH=src "../../../.local/ai/conda/bin/python" -m researchdesk_ai.benchmark_retrieval --output 新的CPU报告.json --iterations 150
 ```
 
 fake 伪用量按字符长度计，只用于协议/预算演练，不能当供应商 token。真实适配器当前不存在，`--mode real` 明确失败；费用授权、价格、输出上限、供应商数据条款须未来单独确认。
@@ -1163,7 +1165,7 @@ fake 伪用量按字符长度计，只用于协议/预算演练，不能当供�
 在仓库根目录加载 Node：
 
 ```bash
-source /home/hello/.nvm/nvm.sh
+source "${NVM_DIR:-$HOME/.nvm}/nvm.sh"
 nvm use
 ```
 

@@ -4,6 +4,8 @@
 
 本手册集中登记中文学习资料、固定下载版本、来源与许可。原创讲义位于各章“中文机制讲义”部分；上游原文和完整许可仍与固定源码放在一起。仓库自编的来源导航已同步到新手册，原文、哈希清单和许可未改动。
 
+本仓库原创代码、中文讲义、练习与工具默认采用根目录 [MIT License](../LICENSE)，版权署名为 `2026 TossherO and contributors`；标准条款可对照 [Open Source Initiative 原文](https://opensource.org/license/mit)。已有单独声明的内容优先遵循其原有许可：例如 AI 合成语料、评测用例和跨语言协议夹具继续按 CC0-1.0 提供，第三方快照、摘录及改编部分遵循各自许可，不因根目录 MIT 而重新授权。安装依赖也沿用各自许可证，不能从本仓库的许可推定依赖或上游网页全文的许可。
+
 本地摘选中的 All-in-RAG 教材采用 CC BY-NC-SA 4.0，**不是 MIT**。不得默认用于商业产品再分发；商业使用需要另行获得适当授权。原件、完整许可和逐文件哈希仍保存在上游目录。
 
 ## 目录
@@ -180,7 +182,7 @@ node resources/ai/upstream/verify.mjs
 
 ### 第六章来源与许可
 
-资料整理日期：2026-10-04。外链有中文版本优先；本目录五篇讲义、阶段模板和项目化问题为AI协作制作的原创学习内容，不表示用户独立完成，也不替整仓指定统一许可证。
+资料整理日期：2026-10-04。外链有中文版本优先；本目录五篇讲义、阶段模板和项目化问题为AI协作制作的原创学习内容，采用本仓库 MIT 许可，不表示用户独立完成。上游原件与已有单独许可声明仍遵循各自许可。
 
 <a id="resources-capstone-sources-本地原件"></a>
 
@@ -250,7 +252,7 @@ PG中文社区[18.3v1.0 release](https://github.com/postgres-cn/pgdoc-cn/release
 
 [资料导航](01-frontend.md#resources-frontend-readme)
 
-原创资料、改编说明、第三方快照分开管理；网道/React只保存精选章节，不保存全站，Ant Design X未下载。第三方许可不自动覆盖本仓库原创内容，本仓库也未为整个仓库统一指定对外许可证。
+原创资料、改编说明、第三方快照分开管理；网道/React只保存精选章节，不保存全站，Ant Design X未下载。本仓库原创内容默认采用根目录 MIT 许可，第三方材料及已有单独许可声明保持不变，不能把整个目录的上游原件统一重新声明为 MIT。
 
 <a id="resources-frontend-sources-已保存的第三方原件"></a>
 
@@ -288,7 +290,7 @@ PG中文社区[18.3v1.0 release](https://github.com/postgres-cn/pgdoc-cn/release
 - [04–07中文机制说明](01-frontend.md#resources-frontend-readme)、`labs/frontend/03–07`任务/模板/练习与 `projects/researchdesk/frontend`学员壳子、机制实验、Mock、测试：独立编写，数据人工编造，没有复制聊天成品或将第三方UI充当作业。
 - React、Vite、TypeScript、Vitest等软件包以npm依赖安装，精确版本见应用package/lock；各包遵守自身许可，依赖目录不进仓库。本清单的文档许可不替代依赖许可。
 
-更新策略：手动选择新commit，逐文件检查许可与依赖，保留差异说明，重跑校验与回归；不自动追main。对外公开前另行确认原创内容许可证和敏感文件排除范围。
+更新策略：手动选择新commit，逐文件检查许可与依赖，保留差异说明，重跑校验与回归；不自动追main。对外公开前复核第三方许可、版权与修改声明，以及敏感文件排除范围；原创内容再分发时携带根目录 MIT 许可。
 
 
 <a id="resources-ops-sources"></a>

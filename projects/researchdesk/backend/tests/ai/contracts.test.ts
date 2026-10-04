@@ -22,6 +22,7 @@ import {
 } from "../../src/ai/infrastructure/queue.js";
 import { LearnerAiRepository } from "../../src/ai/learner/repository.js";
 import { readFileSync } from "node:fs";
+import { fileURLToPath } from "node:url";
 import SwaggerParser from "@apidevtools/swagger-parser";
 import {
   aiTestScope,
@@ -227,7 +228,7 @@ describe("AI strict contracts, shared safety and explicit learner", () => {
   });
   it("AI OpenAPI artifact resolves strict public schemas and all7 paths", async () => {
     const api = await SwaggerParser.validate(
-      new URL("../../openapi-ai.json", import.meta.url).pathname,
+      fileURLToPath(new URL("../../openapi-ai.json", import.meta.url)),
     );
     expect(Object.keys(api.paths ?? {})).toHaveLength(7);
   });

@@ -178,7 +178,7 @@ ResearchDesk 增量：依次演练缓存不可用、队列不可用、worker 中
 先完成02–04环境初始化、test数据库0001–0004迁移、vector扩展与两种mode的checkpoint setup。本章普通启动**不替你安装环境、初始化或迁移**。缺marker、版本、权限、迁移、未知端口/PID均拒绝，不自动 reset。旧 `data-http-smoke` 与固定seed contract不属于本章聚合门禁，不能为了补一个绿色调用旧重置入口。
 
 ```bash
-source /home/hello/.nvm/nvm.sh
+source "${NVM_DIR:-$HOME/.nvm}/nvm.sh"
 nvm use
 node scripts/ops-preflight.mjs --runtime
 node scripts/install-ops-caddy.mjs

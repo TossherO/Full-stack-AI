@@ -279,7 +279,7 @@ PDF/OCR、爬虫、支付、多人协作、跨设备任务历史、模型训练�
 现有WSL Ubuntu20.04、nvm Node24.21.0/npm11.19.0、Conda Python3.12.14、原生PG18.6/pgvector0.8.7/Redis7.2.14/Caddy2.11.7。普通start不安装env、建库或迁移；需已有test marker/0001–0004/vector/checkpoint两mode。缺前置时按[ops手册](05-testing-delivery-operations.md#environments-ops-readme)和对应环境文档诊断，不临时reset/放宽权限。
 
 ```bash
-source /home/hello/.nvm/nvm.sh
+source "${NVM_DIR:-$HOME/.nvm}/nvm.sh"
 nvm use
 node --version
 npm --version

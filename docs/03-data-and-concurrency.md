@@ -224,7 +224,7 @@ ResearchDesk 是研究知识工作台，本模块只增强已有文档与笔记�
 在仓库根目录：
 
 ```bash
-source /home/hello/.nvm/nvm.sh
+source "${NVM_DIR:-$HOME/.nvm}/nvm.sh"
 nvm use
 bash scripts/install-data-redis.sh
 bash scripts/data-redis.sh init dev cache
@@ -811,7 +811,7 @@ starter中两个CREATE INDEX需学员自行实现，solution显式答案。后�
 日常启动开发依赖：
 
 ```bash
-source /home/hello/.nvm/nvm.sh
+source "${NVM_DIR:-$HOME/.nvm}/nvm.sh"
 nvm use
 bash scripts/backend-db.sh start dev
 bash scripts/data-redis.sh start dev cache

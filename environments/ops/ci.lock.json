@@ -123,7 +123,7 @@
   },
   "locks": {
     "environments/ai/conda-linux-64.explicit.txt": "37e335afe4f9b523ffd73c148f622824dbbc1d2904936bd1095a658de2310547",
-    "environments/ai/requirements.lock": "e22bf28e7776e3483301231317ef7be44e2aa03712b81597a488f8e3bec4ed83",
+    "environments/ai/requirements.lock": "40ec2cc1046a893481b1f0c46053131300abc5ea0d25ddf925cd311644404c86",
     "projects/researchdesk/frontend/package-lock.json": "83f7936ef3a1519020782c7082b64b146a1eda8a667f56e64bed5c58994493a5",
     "projects/researchdesk/backend/package-lock.json": "f5782e87802637beeb1d3f87170dc59fc5d0d891cc24a492d359b7788de07ad9",
     "projects/researchdesk/e2e/package-lock.json": "9941f036da33583425dca6bb6917e181e33c0c6a94e238fe0b0d6789951ee596"

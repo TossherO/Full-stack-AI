@@ -173,7 +173,7 @@ Node 使用仓库固定的 24.21.0/npm11.19.0。PostgreSQL 18.6、缺少的 GNU 
 在仓库根目录：
 
 ```bash
-source /home/hello/.nvm/nvm.sh
+source "${NVM_DIR:-$HOME/.nvm}/nvm.sh"
 nvm use
 bash scripts/install-backend-postgres.sh
 bash scripts/backend-db.sh init dev
@@ -679,7 +679,7 @@ W15–16，12–16 小时：阅读与预测 2h、实现 6–8h、测试与观察
 在仓库根目录加载 Node：
 
 ```bash
-source /home/hello/.nvm/nvm.sh
+source "${NVM_DIR:-$HOME/.nvm}/nvm.sh"
 nvm use
 node labs/backend/01-node-http/tests/server.contract.mjs
 ```
@@ -879,7 +879,7 @@ Node 继续使用仓库固定版本。PostgreSQL 是本仓库的原生本地集�
 以下命令从仓库根目录运行。每个新 WSL 终端都先加载 nvm 并切换版本。先完成依赖安装与环境初始化；运行说明不代表已完成真实浏览器验收。
 
 ```bash
-source /home/hello/.nvm/nvm.sh
+source "${NVM_DIR:-$HOME/.nvm}/nvm.sh"
 nvm use
 bash scripts/backend-db.sh start dev
 ```
@@ -1033,7 +1033,7 @@ B1 只需仓库 `.nvmrc` 对应 Node，不需 npm 依赖。B2–B5 只使用 [Re
 从仓库根目录执行。Node 使用现有 nvm；Python 保留已有 Conda 工具环境，但后端不依赖 Python。
 
 ```bash
-source /home/hello/.nvm/nvm.sh
+source "${NVM_DIR:-$HOME/.nvm}/nvm.sh"
 nvm use
 npm --prefix projects/researchdesk/backend ci --ignore-scripts
 bash scripts/install-backend-postgres.sh

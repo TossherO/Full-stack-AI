@@ -11,9 +11,9 @@ const context = () => ({ platform: 'linux', arch: 'x64', uid: 1001, username: 'r
 
 test('CI context accepts only fixed ephemeral hosted ubuntu24 x64 and ordinary PR/manual event', () => {
   assert.equal(validateCiContext(context()), true);
-  for (const patch of [{ username: 'hello' }, { uid: 0 }, { uid: undefined }, { arch: 'arm64' }, { node: 'v20.20.2' }, { os: 'ID=ubuntu\nVERSION_ID="20.04"\n' }]) assert.throws(() => validateCiContext({ ...context(), ...patch }));
+  for (const patch of [{ username: 'local-user' }, { uid: 0 }, { uid: undefined }, { arch: 'arm64' }, { node: 'v20.20.2' }, { os: 'ID=ubuntu\nVERSION_ID="20.04"\n' }]) assert.throws(() => validateCiContext({ ...context(), ...patch }));
   for (const patch of [{ GITHUB_ACTIONS: 'false' }, { RUNNER_ENVIRONMENT: 'self-hosted' }, { GITHUB_EVENT_NAME: 'pull_request_target' },
-    { GITHUB_WORKSPACE: '/home/hello/code/project' }, { RUNNER_TEMP: '/tmp' }, { OPS_CI_BOOTSTRAP_DIR: '/home/runner/miniforge' }, { OPENAI_API_KEY: 'never-forward' }]) {
+    { GITHUB_WORKSPACE: '/home/local-user/code/project' }, { RUNNER_TEMP: '/tmp' }, { OPS_CI_BOOTSTRAP_DIR: '/home/runner/miniforge' }, { OPENAI_API_KEY: 'never-forward' }]) {
     const value = context(); assert.throws(() => validateCiContext({ ...value, env: { ...value.env, ...patch } }));
   }
 });

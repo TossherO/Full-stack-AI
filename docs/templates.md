@@ -548,7 +548,7 @@ sessionStatus: pending；模拟A/B __；实际日期 __；实际时长 __；面�
 从仓库根目录加载 `.nvmrc` 对应 Node；项目命令如下，填写本机实际版本和结果。
 
 ```bash
-source /home/hello/.nvm/nvm.sh
+source "${NVM_DIR:-$HOME/.nvm}/nvm.sh"
 nvm use
 npm --prefix projects/researchdesk/frontend run dev
 npm --prefix projects/researchdesk/frontend run check

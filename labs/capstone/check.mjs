@@ -1,6 +1,7 @@
 import { spawnSync } from 'node:child_process';
 import { readFileSync, existsSync } from 'node:fs';
 import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
 import { root, filesUnder, publicPath, packageIdentity, sha256, learningDocs, capstonePackageDirectories } from './lib.mjs';
 
 export const upstreamPaths = Object.freeze(['LICENSE','README_zh.md','web/src/services/knowledge-service.ts','web/src/utils/api.ts','api/apps/__init__.py','api/apps/restful_apis/chunk_api.py','common/settings.py','rag/nlp/search.py','test/testcases/restful_api/test_retrieval.py']);
@@ -81,7 +82,7 @@ export function main(args = process.argv.slice(2)) {
   if (!reports.every(Boolean)) process.exitCode = 1;
   return { passed: reports.every(Boolean), mode: reference ? 'reference' : 'learner', actualSql: 'not-run-use-separate-command', browser: 'not-run-use-ops-verify', learner: reference ? 'not-validated' : 'test-results-only' };
 }
-if (process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.url).pathname)) {
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try { console.info(JSON.stringify(main())); }
   catch (error) { console.error('CAPSTONE_CHECK_' + (error.message?.match(/^[A-Z_]+$/)?.[0] ?? 'FAILED')); process.exitCode = 1; }
 }

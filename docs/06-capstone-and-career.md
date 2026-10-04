@@ -497,7 +497,7 @@ ResearchDesk [retrieval.py](../projects/researchdesk/ai-service/src/researchdesk
 
 `.gitignore`只能告诉工具忽略什么，不能证明其余内容安全。先选允许公开的源码/说明/已审查摘要，再查许可、个人资料、账号/凭据、截图DOM、接口请求、trace和日志；不要“压缩整个目录再排除几个.env”。没有Git仓库时不能声称已扫历史，扫描无命中也不能证明业务授权正确。
 
-截图只用新合成fixture；遮了一张图不意味着同目录trace/HTML安全。发布还涉及整仓许可选择、Git/远程、云资源、域名/TLS与公开端口，这些需要后续确认，不在本章默认实现内。真实模型亦需provider与预算另计划。
+截图只用新合成fixture；遮了一张图不意味着同目录trace/HTML安全。原创内容已采用根目录 MIT 许可；发布仍涉及第三方材料与依赖的许可复核、Git/远程、云资源、域名/TLS与公开端口，这些需要按实际发布范围确认，不在本章默认实现内。真实模型亦需provider与预算另计划。
 
 <a id="resources-capstone-reading-04-rebuild-and-public-boundaries-6-入口实践与验收"></a>
 
@@ -616,7 +616,7 @@ W64后选择一个分支：Go/Java业务后端、TS产品工程、AI系统可靠
 4. 用纯预检列出Node/Conda/native工具、磁盘和固定端口。ready不等于业务通过；新fixture不等于干净安装。
 
 ```bash
-source /home/hello/.nvm/nvm.sh
+source "${NVM_DIR:-$HOME/.nvm}/nvm.sh"
 nvm use
 node labs/capstone/check.mjs --group=evidence
 node labs/capstone/check.mjs --reference --group=evidence
@@ -683,7 +683,7 @@ node labs/capstone/check.mjs --reference --group=evidence
 从仓库根目录，先切换`.nvmrc`对应的Node24.21.0：
 
 ```bash
-source /home/hello/.nvm/nvm.sh
+source "${NVM_DIR:-$HOME/.nvm}/nvm.sh"
 nvm use --silent
 node --test --test-isolation=none labs/capstone/02-engineering-improvement/tests/recent-task.test.mjs
 CAPSTONE_IMPLEMENTATION=reference node --test --test-isolation=none labs/capstone/02-engineering-improvement/tests/recent-task.test.mjs
@@ -755,7 +755,7 @@ R1是在原workspace用已有运行时构建新产物和fixture；R2是在同机
 
 #### 实验步骤
 
-先`source /home/hello/.nvm/nvm.sh && nvm use`。然后依次运行：
+先`source "${NVM_DIR:-$HOME/.nvm}/nvm.sh" && nvm use`。然后依次运行：
 
 ```bash
 node labs/capstone/tools/rebuild.mjs preflight
@@ -867,7 +867,7 @@ SQL参数和预测见 [参考合同](../labs/capstone/exercises/expected.json)�
 #### 运行
 
 ```bash
-source /home/hello/.nvm/nvm.sh
+source "${NVM_DIR:-$HOME/.nvm}/nvm.sh"
 nvm use
 node labs/capstone/check.mjs --group=algorithms
 node labs/capstone/check.mjs --reference --group=algorithms
@@ -923,7 +923,7 @@ W55–64，60–80h。不是新产品/新框架课程：在已有ResearchDesk收
 #### 默认学员，答案显式选择
 
 ```bash
-source /home/hello/.nvm/nvm.sh
+source "${NVM_DIR:-$HOME/.nvm}/nvm.sh"
 nvm use
 # 不安装或启动PG/Redis/应用；防护测试含自己的临时文件与Unix socket夹具。
 node labs/capstone/check.mjs

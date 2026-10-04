@@ -220,7 +220,7 @@ W3–14 可直接从 [本地练习导航](#labs-frontend-readme) 开始，配合
 在仓库根目录执行：
 
 ```bash
-source /home/hello/.nvm/nvm.sh
+source "${NVM_DIR:-$HOME/.nvm}/nvm.sh"
 nvm install
 nvm use
 conda env create -f environments/frontend-tools/environment.yml --no-default-packages
@@ -242,7 +242,7 @@ conda create -n fullstack-ai-tools-repro --file environments/frontend-tools/expl
 #### 日常启动
 
 ```bash
-source /home/hello/.nvm/nvm.sh
+source "${NVM_DIR:-$HOME/.nvm}/nvm.sh"
 nvm use
 bash scripts/check-frontend-env.sh 8000
 bash scripts/serve-frontend-lab.sh smoke 8000
@@ -1080,7 +1080,7 @@ UI 不把日志当 HTML 渲染。搜索、筛选和回放是两个不同维度�
 在仓库根目录加载已有 Node 环境，再执行：
 
 ```bash
-source /home/hello/.nvm/nvm.sh
+source "${NVM_DIR:-$HOME/.nvm}/nvm.sh"
 nvm use
 npm --prefix projects/researchdesk/frontend run lab:types
 npm --prefix projects/researchdesk/frontend run lab:types:reference
@@ -1183,7 +1183,7 @@ projects/researchdesk/frontend/node_modules/.bin/tsc -p labs/frontend/03-typescr
 入口：[任务](01-frontend.md#labs-frontend-04-react-state-task) · [验收](01-frontend.md#labs-frontend-04-react-state-acceptance) · [中文机制说明](01-frontend.md#resources-frontend-reading-04-typescript-and-react-state)
 
 ```bash
-source /home/hello/.nvm/nvm.sh
+source "${NVM_DIR:-$HOME/.nvm}/nvm.sh"
 nvm use
 npm --prefix projects/researchdesk/frontend run dev
 ```
@@ -1356,7 +1356,7 @@ streamSummary(id: string, options?: { signal?: AbortSignal }): AsyncIterable<str
 入口：[任务](01-frontend.md#labs-frontend-06-testing-task) · [验收](01-frontend.md#labs-frontend-06-testing-acceptance) · [工具区别与测试写法](01-frontend.md#resources-frontend-reading-06-testing-tools-and-behavior)
 
 ```bash
-source /home/hello/.nvm/nvm.sh
+source "${NVM_DIR:-$HOME/.nvm}/nvm.sh"
 nvm use
 npm --prefix projects/researchdesk/frontend run test:run
 npm --prefix projects/researchdesk/frontend run check
@@ -1579,7 +1579,7 @@ W3–14 使用原生页面/日志回放器、TypeScript 实验，以及 [Researc
 在仓库根目录执行：
 
 ```bash
-source /home/hello/.nvm/nvm.sh
+source "${NVM_DIR:-$HOME/.nvm}/nvm.sh"
 nvm use
 bash scripts/check-frontend-env.sh
 bash scripts/serve-frontend-lab.sh smoke
@@ -1667,7 +1667,7 @@ npm --prefix projects/researchdesk/frontend run dev
 在仓库根目录选 Node 后进入项目，首次/干净复现执行 `npm ci`，日常不重复安装：
 
 ```bash
-source /home/hello/.nvm/nvm.sh
+source "${NVM_DIR:-$HOME/.nvm}/nvm.sh"
 nvm use
 cd projects/researchdesk/frontend
 npm ci

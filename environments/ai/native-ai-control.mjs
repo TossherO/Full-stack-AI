@@ -7,7 +7,7 @@ import { parseEnv } from 'node:util';
 import net from 'node:net';
 
 export const root = resolve(dirname(fileURLToPath(import.meta.url)), '../..');
-if (process.version !== readFileSync(resolve(root, '.nvmrc'), 'utf8').trim()) throw new Error('请先 source /home/hello/.nvm/nvm.sh 并在仓库 nvm use；拒绝用非固定Node版本操作AI环境。');
+if (process.version !== readFileSync(resolve(root, '.nvmrc'), 'utf8').trim()) throw new Error('请先 source "${NVM_DIR:-$HOME/.nvm}/nvm.sh" 并在仓库根目录 nvm use；拒绝用非固定Node版本操作AI环境。');
 export const project = 'fullstack-ai/researchdesk/ai/v1';
 export const aiPrefix = resolve(root, '.local/ai/conda');
 export const aiPython = resolve(aiPrefix, 'bin/python');

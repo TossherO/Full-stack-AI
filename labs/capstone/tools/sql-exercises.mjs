@@ -1,7 +1,7 @@
 import { createRequire } from 'node:module';
 import { readFileSync, lstatSync } from 'node:fs';
 import { resolve } from 'node:path';
-import { pathToFileURL } from 'node:url';
+import { fileURLToPath, pathToFileURL } from 'node:url';
 import { parseEnv, isDeepStrictEqual } from 'node:util';
 import { randomUUID } from 'node:crypto';
 import { root, privateReport } from '../lib.mjs';
@@ -76,7 +76,7 @@ export async function runSql(mode) {
     report.report = privateReport(`${runId}.json`, report);
   }
 }
-if (process.argv[1] && resolve(process.argv[1]) === resolve(new URL(import.meta.url).pathname)) {
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
   try { const { mode } = argumentsOf(process.argv.slice(2)); const report = await runSql(mode); console.info(JSON.stringify(report)); if (!report.passed) process.exitCode = 1; }
   catch { console.error('CAPSTONE_SQL_FAILED；不输出私有配置，不重置业务数据。'); process.exitCode = 1; }
 }
