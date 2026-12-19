@@ -11,8 +11,8 @@ const lessons = Object.entries(
   .sort(([a], [b]) => a.localeCompare(b))
   .map(([, text]) => String(text).trim());
 function inline(text: string) {
-  return text.split(/(\[[^\]]+\]\(https:\/\/[^)]+\)|`[^`]+`)/).map((v, i) => {
-    const m = v.match(/^\[([^\]]+)\]\((https:\/\/[^)]+)\)$/);
+  return text.split(/(\[[^\]]+\]\(https?:\/\/[^)]+\)|`[^`]+`)/).map((v, i) => {
+    const m = v.match(/^\[([^\]]+)\]\((https?:\/\/[^)]+)\)$/);
     if (m)
       return (
         <a key={i} href={m[2]} rel="noreferrer" target="_blank">
@@ -29,10 +29,10 @@ function WrongCitation() {
   const passage = chunks(doc)[1];
   return (
     <section className="panel item experiment">
-      <h2>错引实验</h2>
-      <p>待核对的结论是“旧版标准版新用户的试用期为 14 天”。以下摘录直接取自示例原文。</p>
+      <h3>这段原文能证明下面的说法吗？</h3>
+      <p>“按旧方案，标准版新用户可以免费试用 14 天。”</p>
       <div className="paper">
-        <h3>{doc.title}</h3>
+        <strong>{doc.title}</strong>
         <mark>{passage.quote}</mark>
       </div>
       <div className="row">
@@ -52,8 +52,8 @@ function WrongCitation() {
       <div role="status">
         {checked &&
           (source === 0
-            ? '支持。旧版原文明确给出 14 天。再想想这句话能否证明生效日期。'
-            : '不支持。摘录与原文一致，但只能证明新版的 7 天。切换出处，再核对一次。')}
+            ? '支持。旧版原文明确给出 14 天。要查什么时候改成了 7 天，还得读切换通知。'
+            : '不支持。这份修订版只说试用期改成了 7 天。点“切换出处”，看看旧方案怎么说。')}
       </div>
     </section>
   );
@@ -64,7 +64,7 @@ function Challenge({ index }: { index: number }) {
   const choices = (index * 17 + 5) % 13 < 6 ? [wrong, right] : [right, wrong];
   return (
     <section className="challenge panel item">
-      <h2>先判断，再验证</h2>
+      <h2>读完试一题</h2>
       <p>{question}</p>
       <div className="row">
         {choices.map((c) => (
@@ -76,7 +76,7 @@ function Challenge({ index }: { index: number }) {
       <div role="status">
         {guess && (
           <p className={guess === right ? 'ok' : 'warning'}>
-            {guess === right ? '判断正确。' : '再想一想。'}
+            {guess === right ? '答对了。' : '再试一次。'}
             {why}
           </p>
         )}
@@ -84,7 +84,7 @@ function Challenge({ index }: { index: number }) {
     </section>
   );
 }
-const tasks = ['函数自测通过', '产品实践完成', '独立验收完成'];
+const tasks = ['我的函数通过了测试', '我做过本周实验', '我能独立解释结果'];
 const fullWeek = (1 << tasks.length) - 1;
 function readProgress(key: string) {
   try {
@@ -144,8 +144,10 @@ export function Course({ user }: { user: string }) {
   }
   return (
     <section className="lesson">
-      <h1>全栈学习路径</h1>
-      <p className="subtitle">每周 6–8 小时 · 在同一款产品里完成练习，回到终端运行验证。</p>
+      <h1>学习路径</h1>
+      <p className="subtitle">
+        先跟着讲义做实验，再到终端检查自己的代码。每周可预留 6–8 小时，按自己的进度来。
+      </p>
       <label>
         选择课程
         <select value={index} onChange={(e) => move(Number(e.target.value))}>
@@ -162,9 +164,9 @@ export function Course({ user }: { user: string }) {
           <strong>
             已完成 {done} / {lessons.length} 周
           </strong>
-          {resume >= 0 && resume !== index && (
+          {progress.marks[index] === fullWeek && resume >= 0 && resume !== index && (
             <button className="quiet" onClick={() => move(resume)}>
-              下一未完成周 <I n="right" size={15} />
+              继续学第 {resume + 1} 周 <I n="right" size={15} />
             </button>
           )}
         </div>
@@ -183,12 +185,10 @@ export function Course({ user }: { user: string }) {
         </div>
         <small role="status">
           {progress.persistent
-            ? '本周进度由你勾选，按练习账号保存在此浏览器。'
-            : '浏览器未能读取或保存进度，离开此页可能丢失勾选。'}
+            ? '三项都勾选后算完成一周。勾选记录只保存在本浏览器的当前练习账号下。'
+            : '浏览器没能读取或保存进度。离开前请另记下学到了哪一周。'}
         </small>
       </section>
-      {index === 0 && <WrongCitation />}
-      <Challenge key={index} index={index} />
       <div className="panel item">
         <article>
           {lesson
@@ -201,7 +201,9 @@ export function Course({ user }: { user: string }) {
                   {part
                     .split('\n')
                     .map((line, j) =>
-                      line.startsWith('# ') ? (
+                      line === '<!-- citation-practice -->' ? (
+                        <WrongCitation key={j} />
+                      ) : line.startsWith('# ') ? (
                         <h2 key={j}>{line.slice(2)}</h2>
                       ) : line.startsWith('## ') ? (
                         <h3 key={j}>{line.slice(3)}</h3>
@@ -214,6 +216,7 @@ export function Course({ user }: { user: string }) {
             )}
         </article>
       </div>
+      <Challenge key={index} index={index} />
       <div className="row between return">
         <button className="outline" disabled={!index} onClick={() => move(index - 1)}>
           <I n="left" />

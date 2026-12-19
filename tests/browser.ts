@@ -137,22 +137,24 @@ try {
     await click('核对结论');
     await page.locator('.experiment [role=status]').filter({ hasText: '明确给出 14 天' }).waitFor();
     await shot('lesson');
+    assert.ok(await page.locator('.lesson article .experiment').isVisible());
     const progress = page.getByRole('progressbar', { name: '完成周数' });
     assert.equal(await progress.getAttribute('value'), '0');
-    for (const task of ['函数自测通过', '产品实践完成', '独立验收完成']) await page.getByLabel(task).check();
+    for (const task of ['我的函数通过了测试', '我做过本周实验', '我能独立解释结果'])
+      await page.getByLabel(task).check();
     assert.equal(await progress.getAttribute('value'), '1');
-    await click('下一未完成周');
+    await click('继续学第 2 周');
     assert.equal(await lessons.inputValue(), '1');
-    assert.equal(await page.getByLabel('产品实践完成').isChecked(), false);
+    assert.equal(await page.getByLabel('我做过本周实验').isChecked(), false);
     await page.reload();
     await click('学习路径');
     assert.equal(await lessons.inputValue(), '1');
     assert.equal(await progress.getAttribute('value'), '1');
     await click('上一周');
-    assert.equal(await page.getByLabel('独立验收完成').isChecked(), true);
-    await page.getByLabel('独立验收完成').uncheck();
+    assert.equal(await page.getByLabel('我能独立解释结果').isChecked(), true);
+    await page.getByLabel('我能独立解释结果').uncheck();
     assert.equal(await progress.getAttribute('value'), '0');
-    await page.getByLabel('独立验收完成').check();
+    await page.getByLabel('我能独立解释结果').check();
     await lessons.selectOption('3');
     await click('研究工作台');
     await click('学习路径');
@@ -163,6 +165,16 @@ try {
       assert.match(
         await page.locator('.lesson article h2').innerText(),
         new RegExp('W' + String(n + 1).padStart(2, '0')),
+      );
+      const question = page.locator('.challenge');
+      assert.equal(await question.getByRole('button').count(), 2);
+      assert.match(
+        await page.locator('.lesson article pre').filter({ hasText: '// 应得到' }).innerText(),
+        /应得到/,
+      );
+      assert.equal(
+        await page.locator('.lesson article').evaluate((a) => a.textContent?.includes('<!--')),
+        false,
       );
       await fit();
     }

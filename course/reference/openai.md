@@ -1,30 +1,33 @@
-# OpenAI 接入与付费边界
+# 怎样在工作台使用 OpenAI
 
-[项目入口](../../README.md) · [实测记录](../../VERIFICATION.md)
+先决定你想验证什么。如果只是练习写请求、检查引用或跑自动测试，用项目自带的模拟回答就够了。想看看模型怎样理解“试用期从哪天开始变”，才需要接通真实服务。**下面的真实提问和实测命令都可能产生费用。**
 
-这里固定使用 [GPT-6.1 Terra](https://developers.openai.com/api/docs/models/gpt-6.1-terra) 和 [OpenAI Responses API](https://developers.openai.com/api/docs/quickstart)。普通学习、人工调查和所有自动化检查均可离线进行。项目保留了 Ollama 路线，本地向量检索仍由 RD_EMBED 单独配置。
+本项目通过代理请求 OpenAI 的 Responses API，固定使用 `gpt-6.1-terra`。这份说明对应仓库里的 [Node 服务端代码](../../packages/engine/openai.ts)，按 Linux 和 Bash 环境编写。
 
-## 在 Linux 上启动
+## 先看哪些资料会离开电脑
 
-```bash
-nvm use
-npm run dev:openai
-```
+工作台会发送问题、任务说明、证据编号、资料标题和原文片段。用“全文输入”时，选中的全部非空片段都会发送。用词法、向量或混合检索时，最多发送五段。没有找到候选时，程序会跳过生成请求。
 
-如果已经运行离线服务，先在该终端按 Ctrl+C。新服务只监听本机，打开 [127.0.0.1:4178](http://127.0.0.1:4178)。开启选项不会在启动时发起新推理。若专门启用了独立 worker，两个终端都需要 RD_OPENAI=1、相同存储设置和代理配置。已确认并排队的任务会由 worker 处理。
+如果选择向量或混合检索，在挑出这五段之前，本机 Ollama 还要先读取问题和所选资料的全部片段。只想验证 OpenAI 问答时，可以保持默认的词法检索。
 
-- 密钥文件为 `~/.config/full-stack-ai/openai.key`，位于项目和 Git 工作树之外。父目录权限 700，文件权限 600，文件内容仅为密钥。由运行服务的 Linux 用户持有。不要把它复制到 .env、前端变量、课程答案或日志里。
-- [服务端适配器](../../packages/engine/openai.ts) 按 RD_OPENAI_PROXY、HTTPS_PROXY、https_proxy 的优先顺序取一个 HTTP 或 HTTPS 代理。不接受 URL 中的用户名与密码。缺少代理、无法建立连接或 TLS 验证失败时停止，禁止自动直连或改模型。
-- 研究工作台右上角选择“生成方式”中的 OpenAI，再按“开始研究”。每次发送会先列出所选资料和版本。只使用已获授权的数据。选择“全文输入”会发送全部非空片段。词法、向量与融合最多发送五个片段。若没有候选，不会发起生成请求。
+一次提问至多发出一次 OpenAI 生成请求。代码把用户消息序列化后的长度限制为 16000 个 UTF-16 码元，把输出上限设为 1200 tokens。前者是程序计算字符串长度的单位，后者是模型使用的计量单位，不能直接拿这两个数估算费用。输入也可能计费。
 
-检查代理环境是否存在和密钥权限时可以用下列命令。无需打印密钥或环境变量值。
+请求带有 `store: false`。这项设置无法保证所有数据都不留存，具体范围请读 [OpenAI 的数据控制说明](https://developers.openai.com/api/docs/guides/your-data)。工作台在自己的练习库中仍会保存问题、回答和资料。请使用合成材料，或确认你有权把这些内容交给相应服务。
+
+## 第一步，检查已有配置
+
+在准备用来启动服务的终端里运行下面两行。它们只显示文件权限和是否设置过代理，不会打印密钥或代理地址。
 
 ```bash
 stat -c '%a %n' ~/.config/full-stack-ai ~/.config/full-stack-ai/openai.key
 node -e 'console.log(Boolean(process.env.RD_OPENAI_PROXY || process.env.HTTPS_PROXY || process.env.https_proxy))'
 ```
 
-首次配置时，可以在 Linux 的 Bash 中运行下列命令。输入的密钥不在屏幕上回显，不写入 Git 目录。已有密钥文件时不会覆盖。
+推荐的结果是目录 `700`、文件 `600`，最后一行 `true`。这表示配置已放在预期位置，终端也有代理变量。它还不能说明代理一定连得通，或者账号一定有权使用该模型。如果两项都已配置，可以直接跳到第三步。
+
+## 第二步，只补上缺少的配置
+
+**没有密钥文件时**，可以运行下面的 Bash 命令，等到提示再粘贴密钥并按回车。输入时屏幕上没有字符是正常的。命令会在你的主目录下新建文件，已有文件会拒绝覆盖。
 
 ```bash
 (
@@ -34,32 +37,44 @@ node -e 'console.log(Boolean(process.env.RD_OPENAI_PROXY || process.env.HTTPS_PR
   mkdir -p "$config"
   chmod 700 "$config"
   set -C
-  read -rs -p 'OpenAI API key: ' token
+  read -rs -p '请输入 OpenAI API 密钥 ' token
   printf '\n'
   test -n "$token"
   printf '%s\n' "$token" > "$config/openai.key"
 )
 ```
 
-若当前终端未配置代理，可用 `read -r -p 'HTTP 代理地址 ' RD_OPENAI_PROXY` 输入已有的代理地址，再运行 `export RD_OPENAI_PROXY`。设置后重新启动工作台。
+密钥文件只放密钥本身，由运行服务的用户持有。不要把密钥写进前端代码、仓库里的 `.env` 文件、实验笔记或截图。
 
-## 什么会发送
+**没有代理变量时**，输入你已有的 HTTP 或 HTTPS 代理地址。地址只含协议、主机和端口，不要带用户名、密码、额外路径或查询参数。
 
-| 操作 | 数据范围 | 调用限制 |
-| --- | --- | --- |
-| 工作台提问 | 问题、证据编号、标题、选中片段及任务说明 | 一次，输出上限 1200 tokens，用户消息序列化后限制 16000 个 UTF-16 码元 |
-| 课程测试 | 进程内模拟响应与合成材料 | 真实请求为零 |
+```bash
+read -r -p '请输入代理地址 ' RD_OPENAI_PROXY
+export RD_OPENAI_PROXY
+```
 
-上表给出单次输出限制。输入也可能产生费用。请求设置 `store: false`，请结合 [OpenAI 数据控制说明](https://developers.openai.com/api/docs/guides/your-data) 理解留存范围。该设置不能保证零数据留存。应用仍将自己的研究结果与历史保存在练习库。本机练习账号可自由切换，请不要开放公网或给不可信用户使用。
+程序先读 `RD_OPENAI_PROXY`，然后依次查找 `HTTPS_PROXY`、`https_proxy`。如果高优先级的值填错了，改它再重启。代理连接或证书校验失败时，请求会停止，程序不会自动直连或切换模型。
 
-## 按需进行真实实验
+## 第三步，亲自检查一次发送范围
 
-以下命令需要明确的 `--confirm`，每次运行都可能计费。它只使用三份合成政策材料。
+先按 Ctrl+C 停掉旧服务。在项目根目录运行 `npm run dev:openai`，打开 [本机工作台](http://127.0.0.1:4178)。新启动的工作台默认使用离线摘录。如果正在回看旧研究，请以右上角显示的生成方式为准。
+
+1. 只选旧版方案、修订版方案和切换通知。点击右上角的生成方式，选择 OpenAI，保留词法检索。
+2. 点“开始研究”。第一次可以先点取消，确认自己看得懂将要发送的标题、版本和片段范围。取消这次确认就不会提交新任务。
+3. 确实要发出请求时，再次点“开始研究”并确认。拿到答案后分别点开引用，检查两项天数、完整日期和适用范围。
+
+如果专门启用了独立后台进程，两个终端都要设置 `RD_OPENAI=1` 并使用相同存储和代理。以前已经确认并排队的任务也会由后台进程处理。
+
+## 可选，用合成材料做一次真实测试
+
+**下面这条命令本身就是发送确认**，不会再弹窗。只想看自动测试时运行 `npm test` 即可。
 
 ```bash
 npm run eval:openai -- --confirm
 ```
 
-合成问答会分别检查 14 天、7 天和完整生效日期。每项事实必须在同一条结论中引用对应资料的相关片段。即使三项检查全部通过，适用范围和语义仍需要人核对。若出现代理失败、超时、模型拒绝或结果不完整，脚本以非零状态停止，不自动重试。没有收到响应时实际用量可能未知。先检查服务与用量记录，再决定是否重新发起。
+[实测脚本](../../evals/openai.ts)只使用三份示例材料。输出里的 `checks` 依次对应 14 天、7 天和 2026 年 3 月 1 日。每一项都要求写出事实的那条结论同时引用正确原句。全部通过后，仍要亲自核对“谁适用”和“从什么时刻算起”。
 
-参考 [官方快速入门](https://developers.openai.com/api/docs/quickstart)、[图像输入](https://developers.openai.com/api/docs/guides/images-vision)、[函数调用](https://developers.openai.com/api/docs/guides/function-calling) 和 [结构化输出](https://developers.openai.com/api/docs/guides/structured-outputs)。升级模型或请求格式时先用模拟测试检查协议，再单独验证已获授权的材料。
+如果超时或没有收到完整回复，脚本不会自动重试。先核对服务状态和用量记录，避免同一问题被重复计费。想知道之前实际测过什么，请看[测试记录](../../VERIFICATION.md)。
+
+[回到项目首页](../../README.md) · [查看请求怎样组装](../../packages/engine/answer.ts)
