@@ -1,6 +1,0 @@
-export const queries = [
-  { id: 'E7', values: ['alice'], sql: () => `SELECT d.id, count(t.id)::int AS tasks FROM lab_documents d LEFT JOIN lab_tasks t ON t.document_id=d.id AND t.owner_id=d.owner_id WHERE d.owner_id=$1 GROUP BY d.id ORDER BY d.id` },
-  { id: 'E8', values: [], sql: () => `SELECT d.owner_id, count(t.id) FILTER (WHERE t.status IN ('succeeded','failed'))::int AS completed, count(t.id) FILTER (WHERE t.status='succeeded')::int AS succeeded, (count(t.id) FILTER (WHERE t.status='succeeded'))::float8 / NULLIF(count(t.id) FILTER (WHERE t.status IN ('succeeded','failed')),0) AS success_rate FROM (SELECT DISTINCT owner_id FROM lab_documents) d LEFT JOIN lab_tasks t ON t.owner_id=d.owner_id GROUP BY d.owner_id ORDER BY d.owner_id` },
-  { id: 'E9', values: [], sql: () => `WITH ranked AS (SELECT owner_id,id,row_number() OVER (PARTITION BY owner_id ORDER BY created_at DESC,id DESC) AS rank FROM lab_tasks) SELECT owner_id,id FROM ranked WHERE rank=1 ORDER BY owner_id` },
-  { id: 'E10', values: ['a', 4], sql: () => `WITH RECURSIVE walk(id,depth,path) AS (SELECT $1::text,0,ARRAY[$1::text] UNION ALL SELECT e.destination,w.depth+1,w.path || e.destination FROM walk w JOIN lab_edges e ON e.source=w.id WHERE w.depth < $2 AND NOT e.destination=ANY(w.path)) SELECT id,min(depth)::int AS depth FROM walk GROUP BY id ORDER BY depth,id` },
-];

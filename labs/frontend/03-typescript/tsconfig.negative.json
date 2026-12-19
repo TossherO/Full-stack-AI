@@ -1,5 +1,0 @@
-{
-  "extends": "./tsconfig.json",
-  "include": ["tests/negative-type-fixture.ts"]
-}
-

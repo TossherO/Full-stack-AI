@@ -1,0 +1,44 @@
+{
+  "name": "researchdesk-course",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "engines": {
+    "node": ">=24.21.0 <25"
+  },
+  "scripts": {
+    "dev": "npm run build && node apps/api/server.ts",
+    "start": "node apps/api/server.ts",
+    "build": "vite build apps/web --outDir ../../dist --emptyOutDir",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test --test-isolation=none tests/*.test.ts",
+    "test:e2e": "npm run build && node tests/browser.ts",
+    "test:pg": "node tests/postgres.ts",
+    "eval": "node evals/run.ts",
+    "learn": "node scripts/lesson.ts",
+    "check": "npm run typecheck && npm test && npm run learn -- all --solution && npm run eval && npm run build",
+    "worker": "node apps/api/worker.ts",
+    "eval:live": "node evals/live.ts",
+    "dev:openai": "RD_OPENAI=1 npm run dev",
+    "eval:openai": "node evals/openai.ts"
+  },
+  "dependencies": {
+    "express": "5.2.1",
+    "pg": "8.23.1",
+    "react": "19.3.0",
+    "react-dom": "19.3.0",
+    "undici": "8.14.1",
+    "zod": "4.6.7"
+  },
+  "devDependencies": {
+    "@types/express": "5.0.6",
+    "@types/node": "24.19.1",
+    "@types/pg": "8.23.1",
+    "@types/react": "19.3.0",
+    "@types/react-dom": "19.3.0",
+    "playwright": "1.63.0",
+    "typescript": "7.0.2",
+    "vite": "8.4.4"
+  },
+  "license": "MIT"
+}

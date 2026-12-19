@@ -1,73 +1,85 @@
-# AI 全栈学习与实践仓库
+# Full-stack-AI · ResearchDesk 2.0
 
-围绕 ResearchDesk 研究与知识工作台，系统学习前端、后端、数据库与并发、AI 应用、测试交付和产品工程。本路线面向已有 Python、算法与 Agent 经验的学习者：不重复 Agent 入门，也不要求从头补完一套计算机课程，基础知识随实践按需补充。
+在 **ResearchDesk** 学习证据问答。第一天就能问出一个需要三份材料才能回答的问题，点开出处核对原句，再亲手制造一次证据缺失。接下来沿着同一个问题学习浏览器、TypeScript、React、HTTP、数据库、检索、模型调用和任务恢复。
 
-六模块本地学习包已具备中文讲义、可运行练习、独立参考、测试与环境工具。学员 TODO 是课程功能，不表示仓库尚未实现；参考验证与自己的独立完成始终分开。
+[第一周](course/units/01.md)　·　[32 周课表](course/README.md)　·　[从点击到保存](course/reference/architecture.md)　·　[测试记录](VERIFICATION.md)　·　[进阶实验](labs/advanced/README.md)
 
-## 从这里开始
+![从研究结论跳转到对应版本的原文](course/assets/researchdesk.png)
 
-1. 首次使用：阅读 [环境与学习方法](docs/00-setup-and-method.md)，核验版本、启动最小练习。
-2. 正式学习：从 [前端工程](docs/01-frontend.md) 起按下表推进；各章包含资料、实验、项目步骤、命令与验收。
-3. 先看成品：按 [ResearchDesk 参考演示](docs/researchdesk.md#run-ready-reference)体验本地 fake 产品，再回到学员练习。
-4. 查阅辅助信息：[提交模板](docs/templates.md)、[中文资料与来源](docs/sources.md)、[参考验证范围](docs/verification.md)。
+## 从旧版迁移
 
-日常学习只需阅读对应章节，不必先读实现过程或逐份寻找分散 README。
+`main` 提供 32 周核心课程与研究工作台。原版完整保存在 [legacy/v1](https://github.com/TossherO/Full-stack-AI/tree/legacy/v1) 分支，起点为 `3afa939`。原有提交仍可追溯。旧版课程、环境脚本和本机数据库与新版分开使用。两个独立游戏不在这份课程仓库中。
 
-## 学习安排
+如果已经克隆过旧版，先保留工作区和本地练习记录，在旧仓库里运行以下命令，另开一个目录学习新版。新目录有独立的 `.local`，无需移动旧数据库。
 
-每周 6–8 小时；64 个有效学习周，共 384–512 小时，另留约 8 个弹性周，整体约 15–18 个月。预算已包含阅读、实现、测试、复盘和主项目集成；工作繁忙时顺延，不叠加必修课程。
-
-| 章节 | 有效周 / 学时 | 学习与实践 |
-| --- | --- | --- |
-| [00 准备与学习方法](docs/00-setup-and-method.md) | W1–2 / 12–16h | 诊断、版本与环境、最小测试、学习与 AI 协作方式 |
-| [01 前端工程](docs/01-frontend.md) | W3–14 / 72–96h | HTML/CSS、JS/TS、React、异步交互、组件测试与性能 |
-| [02 后端工程](docs/02-backend.md) | W15–24 / 60–80h | Node/HTTP、Express、API、持久化、会话与权限、联调 |
-| [03 数据库、缓存与并发](docs/03-data-and-concurrency.md) | W25–34 / 60–80h | SQL、索引、事务、Redis、队列、幂等与故障恢复 |
-| [04 AI 应用系统工程](docs/04-ai-engineering.md) | W35–44 / 60–80h | 检索引用、持久工作流、取消审批、安全、评测与费用边界 |
-| [05 测试、交付与运行](docs/05-testing-delivery-operations.md) | W45–54 / 60–80h | 真实 E2E、产物门禁、Caddy、观测、有界负载、回切恢复 |
-| [06 综合项目与岗位准备](docs/06-capstone-and-career.md) | W55–64 / 60–80h | 工程深化、源码阅读、重建、十道算法/SQL与模拟面试 |
-
-每周可按约 1.5h 阅读、3h 实践、1h 测试、0.5h 复盘安排；多出的 2h 补薄弱点。已熟悉的内容可以用验收替代部分阅读，但不能跳过权限、故障和独立解释。
-
-## 默认技术栈
-
-前端采用 React + TypeScript + Vite；业务 API/worker 采用 Node.js + TypeScript + Express；数据采用 PostgreSQL、Redis/BullMQ；AI 服务采用 Python + FastAPI/LangGraph；测试使用 Vitest、pytest、Playwright，交付使用原生产物与 Caddy。
-
-Node 由 nvm 管理，按根目录 `.nvmrc` 使用固定 Node 24；Python 使用独立 Conda 环境，不修改 base。数据库和缓存采用原生方案，Docker 不是必需。当前真实浏览器方案为 WSL + 仓库内便携 Windows Node + 既有 Edge；其他平台需先核验兼容性，详见环境章节。
-
-资料以原创中文讲义、官方中文文档和明确注明来源的中文社区内容为主；少量准确行为查英文官方参考。上游摘选保留固定版本、来源、许可证与摘要，不要求部署每个参考开源项目。
-
-## 练习与参考怎么使用
-
-默认启动与作业检查选择 `learner` / `starter`，核心逻辑由你实现；初始 TODO 测试失败属于预期。完成练习后显式选择 `reference` / `solution` 对照，不把默认入口改成答案来获得绿色结果。
-
-ResearchDesk 逐章增量集成双用户资料/笔记、异步任务、授权问答与固定引用、人工审批、任务恢复及发布运行。参考模式是本地 fake 工程样机；真实 provider 适配器尚未实现，不是填 key 就能启用，也没有真实 AI 效果或生产性能证明。
-
-阶段目标是能独立修改、测试并解释关键逻辑，而不是累计阅读页数。按 [模板](docs/templates.md)保存自己的结论；演示、参考通过和 AI 生成代码不能替代个人完成。
-
-## 仓库目录
-
-```text
-docs/                     # 七章学习手册、产品手册、模板、来源与验证
-labs/                     # 独立实验、starter/solution、检查与合成夹具
-projects/researchdesk/     # 前端、Node业务后端、Python AI服务与E2E
-resources/                # 固定上游摘选、原创示例、许可与来源数据
-environments/             # 环境规格、锁、原生配置与控制器
-scripts/                  # 安装、检查、运行、测试、发布与恢复工具
-.local/                   # 本机私有安装、配置、运行回执与备份，不公开
-temp/                     # 个人文件，不属于学习材料，不公开
+```bash
+git fetch origin
+git worktree add -b study-v2 ../Full-stack-AI-study origin/main
+cd ../Full-stack-AI-study
 ```
 
-完整参考结果与未做项见 [验证说明](docs/verification.md)。若希望了解路线和实现取舍，可选读 [简明开发过程记录](docs/development-history.md)；它不属于学习前置。
+## 启动工作台
 
-## 使用边界
+首次从 GitHub 获取时运行以下两行。已在新版目录内可以直接跳过。
 
-只用自造或有权使用的资料，禁止加入公司资产、密钥和私人简历。首次依赖安装需要网络；运行、测试和清退按手册明确目标，不宽泛重置数据库或停止未知进程。
+```bash
+git clone https://github.com/TossherO/Full-stack-AI.git
+cd Full-stack-AI
+```
 
-真实模型、独立机器重建、远程 CI、Git/远程仓库初始化、公网发布及云资源采购不默认执行。公开前审查 `temp/`、`.local/`、配置、日志、trace、账号与备份；不要把本地参考交付写成生产经历或录用保证。
+从项目根目录运行。使用 [Node.js](https://nodejs.org/) 24.21.0 和 npm，版本锁在 [.nvmrc](.nvmrc)。如果使用 nvm，首次可运行 `nvm install`。已有对应 Node 环境可跳过第一条。首次安装需要 npm 仓库或完整缓存。
 
-## 许可证
+```bash
+nvm use
+npm ci
+npm run dev
+```
 
-除已有单独许可声明的内容外，本仓库原创代码、中文讲义、练习和工具采用 [MIT License](LICENSE)。使用或再分发这些原创内容时，应保留版权与许可声明；软件按原样提供，不提供担保。
+打开 [http://127.0.0.1:4178](http://127.0.0.1:4178)。请保留地址里的 127.0.0.1。默认在本机使用 SQLite 和规则摘录，无需账号注册、密钥、Docker、Python、PostgreSQL 或模型下载。已有依赖时直接运行 `npm run dev`。这个命令先构建再启动同源服务，修改前端和讲义后按 Ctrl+C 停止，再运行一次。只重启已构建版本可用 `npm start`。
 
-第三方快照、摘录、改编材料及安装依赖仍遵循各自许可证；已有 CC0 声明的合成数据继续按 CC0 提供。根目录 MIT 许可证不覆盖或替换这些声明，详细来源、许可和修改范围见 [资料与许可清单](docs/sources.md)。特别是 All-in-RAG 摘选采用 CC BY-NC-SA 4.0，不能视作 MIT 或默认用于商业再分发。
+### 使用指定的 OpenAI 模型
+
+在已配置密钥和代理的 Linux 本机，使用 `npm run dev:openai` 启动。工作台默认仍用离线规则，右上角可切换到 `gpt-6.1-terra`。每次云端请求流程都需确认，模型调用可能产生费用。密钥在仓库外，代理不可用时停止请求。请阅读[发送范围、输出限制及复测方法](course/reference/openai.md)。
+
+### 第一次打开，花十分钟做三件事
+
+1. **核对回答。** 首屏是内置示例。点击三条引用，确认旧版 14 天、新版 7 天、2026 年 3 月 1 日开始生效。展开“检索记录”，看看有几段材料没被用到。
+2. **去掉证据。** 点“3 份资料”，取消运营中心的切换通知，再点“开始研究”。两项天数仍有出处，页面应明确说明缺少生效日期。编辑草稿并确认，去“研究笔记”回看。
+3. **试一条错引。** 打开“学习路径”的第 1 周。先判断 7 天的那段原文能不能证明旧版政策，再点“核对结论”和“切换出处”。回到终端运行第一次自测。
+
+```bash
+npm run learn -- 01
+```
+
+**学员练习初始失败是预期行为。** 打开 [work/01.ts](work/01.ts)，按[第一周任务](course/units/01.md)实现 `covers`，重跑直到六个例子通过。可以给自己加一道题，写出引用完全真实、结论却把时间范围说错的例子。
+
+## 如何学习
+
+在「学习路径」中逐项勾选函数自测、产品实践和独立验收。三项都勾选后才计入完成周数，可以随时取消。进度和上次阅读的位置按练习账号保存在当前浏览器的本地存储中。换端口、换浏览器或清理站点数据后不会跟随。随堂题和命令行测试不代替自评。
+
+建议每周 6–8 小时。32 周均有随堂判断、原理讲解、函数练习、产品任务与独立变式。先完成核心练习，再做工作台的产品改造。第 33–64 周有[进阶路线和两个实验起点](labs/advanced/README.md)，尚未逐周展开。时间是计划值，先记录自己前四周的实际耗时。
+
+| 想检查什么 | 在仓库根目录运行 |
+| --- | --- |
+| 自己本周的函数 | `npm run learn -- 01`，把 01 换成本周编号 |
+| 对照本周参考实现 | `npm run learn -- 01 --solution` |
+| 应用与接口 | `npm test` |
+| 类型、应用测试、全部参考练习、离线评测和前端构建 | `npm run check` |
+| 自己写的证据覆盖和排序 | 完成第 1、14 周后运行 `npm run eval -- --learner` |
+| Chromium、PostgreSQL 与恢复实验 | 见[复现说明](VERIFICATION.md) |
+
+工作台是一份可运行的起点。每周先改 `work/` 中的练习，再按任务页修改 `apps/` 或 `packages/`，给产品加一个修复前会失败的测试。工作台不会自动导入练习或参考答案。练习用例在 [tests/examples.json](tests/examples.json)，参考答案在 [solutions/](solutions/)。`npm run check` 通过只说明工程和参考材料可运行。个人进展可以用[每周复盘模板](course/reference/journal.md)单独记录。
+
+## 运行模式和数据
+
+- **本地演示。** Alice 和 Bob 均可自由切换，只演示归属校验。这里没有密码认证。请保持本机使用，勿导入敏感资料或开放公网。原文、问题、回答和笔记以明文保存在 `.local/researchdesk.sqlite`。会话在进程内，重启后默认 Alice。要从空白环境重做练习，可用 `RD_FILE=.local/practice-02.sqlite npm start` 指向一个新文件。端口冲突时可用 `RD_PORT=4180 npm start`。
+- **离线摘录。** 能复现示例和部分字面匹配问题，也会漏掉同义改写或误选相似词句。引文与快照逐字一致只能说明出处可查，结论还要人读。示例文本和评测题均为合成材料。
+- **本机模型。** [第 3 周](course/units/03.md)和[第 17 周](course/units/17.md)说明怎样启用已安装的模型。设置 `RD_MODEL` 可选生成模型，`RD_EMBED` 可选向量模型。界面中还需选择对应模式。适配器请求本机 Ollama 的 [Chat](https://docs.ollama.com/api/chat) 和 [Embed](https://docs.ollama.com/api/embed) 接口。先确认本机服务不会转发到云端，只使用可交给该服务的材料。仓库不自动下载权重。真实效果须单独评测。
+- **数据库与独立进程。** 设置 `RD_DATABASE_URL` 会优先使用 PostgreSQL，并在目标库创建表和写入演示数据。只指向专用练习库。若要观察队列，先运行 `RD_EXTERNAL_WORKER=1 npm start`，提交任务后在第二个终端运行 `npm run worker`。两个进程应使用相同工作目录、Node 版本、存储及模型变量。默认单进程即可。
+
+
+## 发布检查
+
+[自动化检查](.github/workflows/check.yml) 在推送到 `main`、提交拉取请求或手动触发时，安装锁定的依赖并运行 `npm run check`、负例对照和浏览器流程。默认测试只使用合成数据和模拟模型。PostgreSQL、pgvector、真实模型及个人作品另行验收。详情见 [VERIFICATION.md](VERIFICATION.md)。
+
+项目代码和原创课程采用 [MIT 许可](LICENSE)。外部链接所指材料按其各自许可使用。

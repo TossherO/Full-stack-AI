@@ -1,6 +1,0 @@
-{
-  "E7": [{"id":1,"tasks":2},{"id":2,"tasks":2},{"id":3,"tasks":0}],
-  "E8": [{"owner_id":"alice","completed":2,"succeeded":1,"success_rate":0.5},{"owner_id":"bob","completed":2,"succeeded":2,"success_rate":1},{"owner_id":"empty","completed":0,"succeeded":0,"success_rate":null}],
-  "E9": [{"owner_id":"alice","id":13},{"owner_id":"bob","id":21}],
-  "E10": [{"id":"a","depth":0},{"id":"b","depth":1},{"id":"c","depth":1},{"id":"d","depth":2}]
-}
